@@ -90,4 +90,20 @@ public class Complex implements IComplex {
 
         return new Complex(real, imaginary);
     }
+    @Override
+    public boolean equals(Object object) {
+        return object instanceof IComplex other
+                && Double.compare(realPart, other.getRealPart()) == 0
+                && Double.compare(imaginaryPart, other.getImaginaryPart()) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(realPart, imaginaryPart);
+    }
+
+    @Override
+    public String toString() {
+        return realPart + " + " + imaginaryPart + "i";
+    }
 }
