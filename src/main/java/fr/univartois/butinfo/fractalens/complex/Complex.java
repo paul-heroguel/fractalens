@@ -72,7 +72,8 @@ public class Complex implements IComplex {
         double imaginary = realPart * other.getImaginaryPart()
                 + imaginaryPart * other.getRealPart();
 
-        return new Complex(real, imaginary);
+        return new Complex(real == 0.0 ? 0.0 : real,
+                imaginary == 0.0 ? 0.0 : imaginary);
     }
 
     @Override
@@ -89,5 +90,21 @@ public class Complex implements IComplex {
                 / denominator;
 
         return new Complex(real, imaginary);
+    }
+    @Override
+    public boolean equals(Object object) {
+        return object instanceof IComplex other
+                && Double.compare(realPart, other.getRealPart()) == 0
+                && Double.compare(imaginaryPart, other.getImaginaryPart()) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(realPart, imaginaryPart);
+    }
+
+    @Override
+    public String toString() {
+        return realPart + " + " + imaginaryPart + "i";
     }
 }
