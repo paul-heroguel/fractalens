@@ -26,6 +26,6 @@ public abstract class AbstractComplexSequence implements IComplexSequence {
 
     @Override
     public Iterator<IComplex> iterator() {
-        return null; // À remplacer par new ComplexSequenceIterator(this) une fois disponible
+        return new ComplexSequenceIterator(this, initialComplex, maxIterations);
     }
 }
