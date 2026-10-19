@@ -1,5 +1,6 @@
 /*
  * FractaLens - A Fractal Generator Library Developed in Lens.
+ *
  * Copyright (c) 2022-2026 Romain Wallon - Université d'Artois.
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -14,24 +15,25 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
- * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
- * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
- * OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
- * USE OR OTHER DEALINGS IN THE SOFTWARE.
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
  */
 
 package fr.univartois.butinfo.fractalens.complex;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import fr.univartois.butinfo.fractalens.complex.sequence.IComplexSequence;
+import fr.univartois.butinfo.fractalens.complex.sequence.JuliaSequence;
 import org.junit.jupiter.api.Test;
 
 /**
  * The ComplexPlaneTest tests the base implementation of {@link IComplexPlane}.
  *
  * @author Romain Wallon
- *
  * @version 0.1.0
  */
 class ComplexPlaneTest {
@@ -41,26 +43,25 @@ class ComplexPlaneTest {
      *
      * @param realPart The real part of the complex number.
      * @param imaginaryPart The imaginary part of the complex number.
-     *
      * @return The created complex number.
      */
     private static IComplex createComplex(double realPart, double imaginaryPart) {
-        // TODO Create here an instance of your class implementing IComplex.
-        return null;
+        return new Complex(realPart, imaginaryPart);
     }
+
 
     /**
      * Creates a new complex plane.
      *
      * @param height The height of the complex plane.
      * @param width The width of the complex plane.
-     *
      * @return The created complex plane.
      */
     private static IComplexPlane createPlane(int height, int width) {
-        // TODO Create here an instance of your class implementing IComplexPlane.
-        return null;
+        return new ComplexPlane(width, height);
     }
+
+
 
     /**
      * Test method for
