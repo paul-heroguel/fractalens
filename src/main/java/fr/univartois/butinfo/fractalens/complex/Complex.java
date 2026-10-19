@@ -72,7 +72,8 @@ public class Complex implements IComplex {
         double imaginary = realPart * other.getImaginaryPart()
                 + imaginaryPart * other.getRealPart();
 
-        return new Complex(real, imaginary);
+        return new Complex(real == 0.0 ? 0.0 : real,
+                imaginary == 0.0 ? 0.0 : imaginary);
     }
 
     @Override
