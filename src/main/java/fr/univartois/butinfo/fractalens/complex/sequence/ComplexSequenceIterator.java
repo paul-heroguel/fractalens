@@ -99,10 +99,10 @@ public class ComplexSequenceIterator implements Iterator<IComplex> {
         if (!hasNext()) {
             throw new NoSuchElementException("No more terms to compute in this sequence.");
         }
-
+        IComplex val = current;
         current = sequence.computeNext(current);
         iterations++;
-        return current;
+        return val;
     }
 
 }
