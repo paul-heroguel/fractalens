@@ -10,6 +10,11 @@ plugins {
     id 'org.sonarqube' version '3.5.0.2730'
 }
 
+// Configuration de la classe principale
+application {
+    mainClass = 'fr.univartois.butinfo.fractalens.Fractalens'
+}
+
 // The version of Java used in the project.
 java {
     toolchain {
@@ -31,14 +36,14 @@ dependencies {
 
 // The configuration of JUnit Jupiter for unit tests.
 tasks.named('test') {
-    // Use JUnit Platform for unit tests.
+    // Use JUnit Platform for tests.
     useJUnitPlatform()
 
     // Ensure that the JaCoCo report is generated after tests are run.
     finalizedBy jacocoTestReport
 }
 
-// The configuration of JaCoCo for code coverage reporting.
+// The configuration of JaCoCo.
 jacoco {
     toolVersion = '0.8.15'
 }
@@ -49,4 +54,9 @@ sonar {
         property("sonar.host.url", "http://sonarqube.univ-artois.fr")
         property("sonar.projectKey", "fractalens")
     }
+}
+
+// Allow the program to read user input in the terminal.
+tasks.named('run') {
+    standardInput = System.in
 }
