@@ -1,14 +1,18 @@
 package fr.univartois.butinfo.fractalens;
 
-import fr.univartois.butinfo.fractalens.color.GrayscaleColorPalette;
+import java.awt.Color;
+import java.util.Scanner;
+
+import fr.univartois.butinfo.fractalens.color.FixedColorPalette;
+import fr.univartois.butinfo.fractalens.color.GradientColorPalette;
+import fr.univartois.butinfo.fractalens.color.IColorPalette;
 import fr.univartois.butinfo.fractalens.complex.Complex;
 import fr.univartois.butinfo.fractalens.complex.ComplexPlane;
 import fr.univartois.butinfo.fractalens.complex.IComplexPlane;
 import fr.univartois.butinfo.fractalens.complex.ScaleComplexPlane;
+import fr.univartois.butinfo.fractalens.complex.TranslateComplexPlane;
 import fr.univartois.butinfo.fractalens.complex.sequence.JuliaSequence;
 import fr.univartois.butinfo.fractalens.generator.FractalGenerator;
-
-import java.util.Scanner;
 
 public class Fractalens {
 
@@ -19,35 +23,66 @@ public class Fractalens {
 
     public static void main(String[] args) {
 
-        // Constante de Julia
-        Complex juliaConstant = new Complex(-0.4, 0.6);
-
-        // Création du plan complexe avec le zoom
-        IComplexPlane plane = new ComplexPlane(WIDTH, HEIGHT);
-        IComplexPlane zoomedPlane = new ScaleComplexPlane(plane, ZOOM);
-
-        // Création de la palette en niveaux de gris
-        GrayscaleColorPalette palette = new GrayscaleColorPalette();
-
-        // Demande du nom du fichier de sortie
         Scanner scanner = new Scanner(System.in);
-        System.out.print("Nom du fichier de sortie (ex : julia.png) : ");
-        String outputPath = scanner.nextLine();
+
+        // Plan complexe avec zoom
+        IComplexPlane plane = new ComplexPlane(WIDTH, HEIGHT);
+        plane = new ScaleComplexPlane(plane, ZOOM);
+
+        // Première image
+        generateFractal(
+                plane,
+                new Complex(-0.4, 0.6),
+                new Complex(0.1, 0.6),
+                new FixedColorPalette(),
+                "julia1.png"
+        );
+
+        // Deuxième image
+        IColorPalette palette = new GradientColorPalette(
+                Color.YELLOW,
+                Color.RED
+        );
+
+        generateFractal(
+                plane,
+                new Complex(0.285, 0.01),
+                new Complex(-0.47, -0.21),
+                palette,
+                "julia2.png"
+        );
+
         scanner.close();
 
-        // Création du générateur de fractale
+        System.out.println("Les deux fractales ont été générées.");
+    }
+
+    private static void generateFractal(
+            IComplexPlane plane,
+            Complex juliaConstant,
+            Complex center,
+            IColorPalette palette,
+            String outputPath) {
+
+        // Translation du plan après le zoom
+        IComplexPlane translatedPlane =
+                new TranslateComplexPlane(plane, center);
+
         FractalGenerator generator = new FractalGenerator(
                 WIDTH,
                 HEIGHT,
-                zoomedPlane,
+                translatedPlane,
                 (initialComplex, maxIterations) ->
-                        new JuliaSequence(initialComplex, juliaConstant, maxIterations),
+                        new JuliaSequence(
+                                initialComplex,
+                                juliaConstant,
+                                maxIterations
+                        ),
                 MAX_ITERATIONS,
                 palette,
                 outputPath
         );
 
-        // Génération et sauvegarde de l'image
         generator.generateImage();
         generator.saveImage();
 
