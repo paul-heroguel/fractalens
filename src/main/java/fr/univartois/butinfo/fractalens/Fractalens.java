@@ -3,9 +3,11 @@ package fr.univartois.butinfo.fractalens;
 import java.awt.Color;
 import java.util.Scanner;
 
-import fr.univartois.butinfo.fractalens.color.FixedColorPalette;
 import fr.univartois.butinfo.fractalens.color.GradientColorPalette;
+import fr.univartois.butinfo.fractalens.color.GrayscaleColorPalette;
 import fr.univartois.butinfo.fractalens.color.IColorPalette;
+import fr.univartois.butinfo.fractalens.color.InvertedColorPaletteDecorator;
+import fr.univartois.butinfo.fractalens.color.MaskColorPalette;
 import fr.univartois.butinfo.fractalens.complex.Complex;
 import fr.univartois.butinfo.fractalens.complex.ComplexPlane;
 import fr.univartois.butinfo.fractalens.complex.IComplexPlane;
@@ -16,10 +18,10 @@ import fr.univartois.butinfo.fractalens.generator.FractalGenerator;
 
 public class Fractalens {
 
-    private static final int WIDTH = 600;
+    private static final int WIDTH = 800;
     private static final int HEIGHT = 800;
-    private static final int MAX_ITERATIONS = 100;
-    private static final double ZOOM = 0.004;
+    private static final int MAX_ITERATIONS = 250;
+    private static final double ZOOM = 0.001;
 
     public static void main(String[] args) {
 
@@ -29,19 +31,26 @@ public class Fractalens {
         IComplexPlane plane = new ComplexPlane(WIDTH, HEIGHT);
         plane = new ScaleComplexPlane(plane, ZOOM);
 
-        // Première image
+        // Première image : dégradé cyan -> bleu
+        IColorPalette gradientPalette = new GradientColorPalette(
+                new Color(0, 255, 255),
+                new Color(0, 0, 180)
+        );
+
         generateFractal(
                 plane,
                 new Complex(-0.4, 0.6),
                 new Complex(0.1, 0.6),
-                new FixedColorPalette(),
+                gradientPalette,
                 "julia1.png"
         );
 
-        // Deuxième image
-        IColorPalette palette = new GradientColorPalette(
-                Color.YELLOW,
-                Color.RED
+        // Deuxième image : niveaux de gris inversés, avec un masque jaune (rouge + vert)
+        IColorPalette palette = new MaskColorPalette(
+                new InvertedColorPaletteDecorator(new GrayscaleColorPalette()),
+                true,
+                true,
+                false
         );
 
         generateFractal(
