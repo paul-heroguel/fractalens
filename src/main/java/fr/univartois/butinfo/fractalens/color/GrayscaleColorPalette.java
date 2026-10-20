@@ -13,6 +13,6 @@ public class GrayscaleColorPalette implements IColorPalette {
             return Color.BLACK;
         }
         float ratio = (float) nbIterations / maxIterations;
-        return new Color(ratio, ratio, ratio);
+        return new Color(1-ratio, 1-ratio, 1-ratio);
     }
 }
