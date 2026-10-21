@@ -25,9 +25,9 @@ public class GeneralizedBurningShipSequence extends AbstractComplexSequence {
     /**
      * Constructs a new GeneralizedBurningShipSequence.
      *
-     * @param initial The initial term z0.
-     * @param constant The constant c.
-     * @param power The exponent power p (p >= 2).
+     * @param initial       The initial term z0.
+     * @param constant      The constant c.
+     * @param power         The exponent power p (p >= 2).
      * @param maxIterations The maximum number of iterations.
      */
     public GeneralizedBurningShipSequence(IComplex initial, IComplex constant, int power, int maxIterations) {
@@ -50,3 +50,4 @@ public class GeneralizedBurningShipSequence extends AbstractComplexSequence {
         return result.add(constant);
     }
 }
+
