@@ -4,18 +4,10 @@ import java.awt.Color;
 
 import fr.univartois.butinfo.fractalens.color.ColorPalette;
 import fr.univartois.butinfo.fractalens.color.GradientColorPalette;
-import fr.univartois.butinfo.fractalens.color.GrayscaleColorPalette;
 import fr.univartois.butinfo.fractalens.color.IColorPalette;
 import fr.univartois.butinfo.fractalens.complex.Complex;
-import fr.univartois.butinfo.fractalens.complex.ComplexPlane;
-import fr.univartois.butinfo.fractalens.complex.IComplex;
-import fr.univartois.butinfo.fractalens.complex.IComplexPlane;
-import fr.univartois.butinfo.fractalens.complex.ScaleComplexPlane;
-import fr.univartois.butinfo.fractalens.complex.TranslateComplexPlane;
-import fr.univartois.butinfo.fractalens.complex.sequence.BurningShipSequence;
 import fr.univartois.butinfo.fractalens.complex.sequence.ComplexSequenceType;
 import fr.univartois.butinfo.fractalens.complex.sequence.GenericComplexSequence;
-import fr.univartois.butinfo.fractalens.complex.sequence.MandelbrotSequence;
 import fr.univartois.butinfo.fractalens.generator.FractalGenerator;
 import fr.univartois.butinfo.fractalens.generator.FractalGeneratorBuilder;
 
@@ -30,17 +22,9 @@ public class Fractalens {
     }
 
     private static void generateMandelbrot() {
-        int width = 600;
+        int width = 800;
         int height = 800;
         int iterations = 250;
-
-        IComplexPlane plane = new ComplexPlane(width, height);
-        plane = new ScaleComplexPlane(plane, 0.001);
-        plane = new TranslateComplexPlane(
-                plane, new Complex(-0.75, 0)
-        );
-
-        IColorPalette palette = new GrayscaleColorPalette();
 
         FractalGenerator generator = new FractalGeneratorBuilder()
                 .setSize(width, height)
@@ -87,12 +71,6 @@ public class Fractalens {
         int height = 800;
         int iterations = 150;
 
-        IComplexPlane plane = new ComplexPlane(width, height);
-        plane = new ScaleComplexPlane(plane, 0.003);
-        plane = new TranslateComplexPlane(
-                plane, new Complex(-0.2, 0)
-        );
-
         IColorPalette palette = new GradientColorPalette(
                 new Color(20, 20, 80),
                 new Color(255, 100, 180)
@@ -105,8 +83,7 @@ public class Fractalens {
                 .setMaxIterations(iterations)
                 .setSequence((initial, max) -> new GenericComplexSequence(
                         initial,
-                        (previous, first) ->
-                                previous.power(2).add(first),
+                        (previous, first) -> previous.power(2).add(first),
                         max
                 ))
                 .setPalette(palette)
