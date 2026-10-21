@@ -218,7 +218,9 @@ public class FractalGeneratorBuilder {
 
     IComplexPlane getPlane() {
         IComplexPlane plane = new ComplexPlane(width, height);
+        // 1. Appliquer d'abord le zoom
         plane = new ScaleComplexPlane(plane, zoom);
+        // 2. Appliquer ensuite la translation
         return new TranslateComplexPlane(plane, center);
     }
 
