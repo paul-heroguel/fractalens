@@ -7,7 +7,6 @@ import fr.univartois.butinfo.fractalens.color.GradientColorPalette;
 import fr.univartois.butinfo.fractalens.color.IColorPalette;
 import fr.univartois.butinfo.fractalens.complex.Complex;
 import fr.univartois.butinfo.fractalens.complex.ComplexPlane;
-import fr.univartois.butinfo.fractalens.complex.IComplex;
 import fr.univartois.butinfo.fractalens.complex.IComplexPlane;
 import fr.univartois.butinfo.fractalens.complex.ScaleComplexPlane;
 import fr.univartois.butinfo.fractalens.complex.TranslateComplexPlane;
@@ -27,12 +26,12 @@ public class Fractalens {
     }
 
     private static void generateMandelbrot() {
-        int width = 600;
-        int height = 800;
+        int width = 800;
+        int height = 600;
         int iterations = 250;
 
         IComplexPlane plane = new ComplexPlane(width, height);
-        plane = new ScaleComplexPlane(plane, 0.001);
+        plane = new ScaleComplexPlane(plane, 0.004);
         plane = new TranslateComplexPlane(
                 plane, new Complex(-0.75, 0)
         );
@@ -65,8 +64,6 @@ public class Fractalens {
                 plane, new Complex(-1.755, -0.03)
         );
 
-        IComplex constant = new Complex(-0.4, 0.6);
-
         IColorPalette palette = new GradientColorPalette(
                 new Color(255, 220, 100),
                 new Color(100, 20, 120)
@@ -77,7 +74,7 @@ public class Fractalens {
                 height,
                 plane,
                 (initial, max) ->
-                        new BurningShipSequence(initial, constant, max),
+                        new BurningShipSequence(initial, initial, max),
                 iterations,
                 palette,
                 "burning-ship.png"
