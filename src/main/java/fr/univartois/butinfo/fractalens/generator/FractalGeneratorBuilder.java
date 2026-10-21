@@ -10,6 +10,7 @@ import fr.univartois.butinfo.fractalens.complex.IComplex;
 import fr.univartois.butinfo.fractalens.complex.IComplexPlane;
 import fr.univartois.butinfo.fractalens.complex.ScaleComplexPlane;
 import fr.univartois.butinfo.fractalens.complex.TranslateComplexPlane;
+import fr.univartois.butinfo.fractalens.complex.sequence.ComplexSequenceType;
 import fr.univartois.butinfo.fractalens.complex.sequence.IComplexSequence;
 
 /**
@@ -155,7 +156,7 @@ public class FractalGeneratorBuilder {
                     "Le type de suite ne peut pas être null.");
         }
 
-        this.sequenceFactory = type::createSequence;
+        this.sequenceFactory = type.getSequenceFactory();
 
         return this;
     }
