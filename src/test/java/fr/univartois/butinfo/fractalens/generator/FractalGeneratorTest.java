@@ -12,7 +12,6 @@ import org.junit.jupiter.api.io.TempDir;
 
 import fr.univartois.butinfo.fractalens.color.IColorPalette;
 import fr.univartois.butinfo.fractalens.complex.Complex;
-import fr.univartois.butinfo.fractalens.complex.ComplexPlane;
 import fr.univartois.butinfo.fractalens.complex.IComplex;
 import fr.univartois.butinfo.fractalens.complex.sequence.JuliaSequence;
 import fr.univartois.butinfo.fractalens.image.IFractalImage;
@@ -46,9 +45,17 @@ class FractalGeneratorTest {
      */
     private static FractalGenerator createGenerator(String outputPath) {
         IComplex c = new Complex(0, 0);
-        return new FractalGenerator(10, 10, new ComplexPlane(10, 10),
-                (z0, nbTerms) -> new JuliaSequence(z0, c, nbTerms),
-                MAX_ITERATIONS, PALETTE, outputPath);
+
+        return new FractalGeneratorBuilder()
+                .setSize(10, 10)
+                .setMaxIterations(MAX_ITERATIONS)
+                .setZoom(1.0)
+                .setCenter(new Complex(0, 0))
+                .setSequence((z0, nbTerms) ->
+                        new JuliaSequence(z0, c, nbTerms))
+                .setPalette(PALETTE)
+                .setOutputPath(outputPath)
+                .build();
     }
 
     /**
@@ -106,5 +113,4 @@ class FractalGeneratorTest {
 
         assertTrue(file.exists());
     }
-
 }
