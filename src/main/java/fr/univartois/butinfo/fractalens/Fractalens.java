@@ -92,10 +92,13 @@ public class Fractalens {
         int iterations = 150;
 
         IComplexPlane plane = new ComplexPlane(width, height);
-        plane = new ScaleComplexPlane(plane, 0.003);
+        plane = new ScaleComplexPlane(plane, 0.0035);
         plane = new TranslateComplexPlane(
-                plane, new Complex(-0.2, 0)
+                plane, new Complex(0, 0)
         );
+
+        // Constante de la suite cubique : z(n+1) = z(n)^3 + c
+        Complex constant = new Complex(-0.5, 0.55);
 
         IColorPalette palette = new GradientColorPalette(
                 new Color(20, 20, 80),
@@ -108,8 +111,7 @@ public class Fractalens {
                 plane,
                 (initial, max) -> new GenericComplexSequence(
                         initial,
-                        (previous, first) ->
-                                previous.power(2).add(first),
+                        (previous, first) -> previous.multiply(previous).multiply(previous).add(constant),
                         max
                 ),
                 iterations,
