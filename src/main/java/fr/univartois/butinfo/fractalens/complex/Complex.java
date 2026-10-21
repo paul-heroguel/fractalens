@@ -91,6 +91,16 @@ public class Complex implements IComplex {
 
         return new Complex(real, imaginary);
     }
+
+    @Override
+    public IComplex power(int exponent) {
+        IComplex result = new Complex(1, 0);
+        for (int i = 0; i < exponent; i++) {
+            result = result.multiply(this);
+        }
+        return result;
+    }
+
     @Override
     public boolean equals(Object object) {
         return object instanceof IComplex other
@@ -107,4 +117,7 @@ public class Complex implements IComplex {
     public String toString() {
         return realPart + " + " + imaginaryPart + "i";
     }
+
+
+
 }
