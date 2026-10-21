@@ -22,5 +22,7 @@ public class MandelbrotGeneralizedSequence extends AbstractComplexSequence {
     @Override
     public IComplex computeNext(IComplex previous) {
         return previous.power(exponent).add(getInitialComplex());
+
+
     }
 }
