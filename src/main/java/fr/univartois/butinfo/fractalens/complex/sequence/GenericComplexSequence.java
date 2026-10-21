@@ -10,8 +10,8 @@ import fr.univartois.butinfo.fractalens.complex.IComplex;
  */
 public class GenericComplexSequence implements IComplexSequence {
 
-    private final IComplex z0;
-    private final BinaryOperator<IComplex> nextFunction;
+    private final IComplex z0;// terme initial
+    private final BinaryOperator<IComplex> nextFunction;//fonction lambda
     private final int maxIterations;
 
     /**
@@ -25,15 +25,16 @@ public class GenericComplexSequence implements IComplexSequence {
         this.z0 = z0;
         this.nextFunction = nextFunction;
         this.maxIterations = maxIterations;
+        //enregistrer infos
     }
 
     @Override
     public IComplex computeNext(IComplex previous) {
-        return nextFunction.apply(previous, z0);
+        return nextFunction.apply(previous, z0);// appliquer expression lambda avec terme precedent et inital
     }
 
     @Override
     public Iterator<IComplex> iterator() {
-        return new ComplexSequenceIterator(this, z0, maxIterations);
+        return new ComplexSequenceIterator(this, z0, maxIterations);// new iterator
     }
 }
