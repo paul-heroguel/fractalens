@@ -8,17 +8,25 @@ import fr.univartois.butinfo.fractalens.color.IColorPalette;
 import fr.univartois.butinfo.fractalens.complex.Complex;
 import fr.univartois.butinfo.fractalens.complex.sequence.ComplexSequenceType;
 import fr.univartois.butinfo.fractalens.complex.sequence.GenericComplexSequence;
+import fr.univartois.butinfo.fractalens.generator.AnimatedFractalGenerator;
 import fr.univartois.butinfo.fractalens.generator.FractalGenerator;
 import fr.univartois.butinfo.fractalens.generator.FractalGeneratorBuilder;
+import fr.univartois.butinfo.fractalens.generator.RotationAnimationGeneratorFactory;
+import fr.univartois.butinfo.fractalens.generator.ZoomAnimationGeneratorFactory;
 
 public class Fractalens {
 
     public static void main(String[] args) {
+        // Images statiques
         generateMandelbrot();
         generateBurningShip();
         generateLambdaFractal();
 
-        System.out.println("Les trois fractales ont été générées.");
+        // Animations GIF
+        generateMandelbrotZoomGif();
+        generateJuliaRotationGif();
+
+        System.out.println("\nToutes les images et animations ont été générées avec succès.");
     }
 
     private static void generateMandelbrot() {
@@ -93,5 +101,52 @@ public class Fractalens {
         generator.generateImage();
         generator.saveImage();
         System.out.println("Image générée : fractal-lambda.png");
+    }
+
+    private static void generateMandelbrotZoomGif() {
+        // Point de centrage pour le zoom Mandelbrot demandé dans le sujet du Sprint 6
+        Complex center = new Complex(-0.743643887037151, 0.131825904205330);
+
+        FractalGeneratorBuilder builder = new FractalGeneratorBuilder();
+        builder.setSize(800, 600);
+        builder.setMaxIterations(150);
+        builder.setSequence(ComplexSequenceType.MANDELBROT.getSequenceFactory());
+        builder.setPalette(ColorPalette.GRAYSCALE);
+        builder.setCenter(center);
+
+        AnimatedFractalGenerator animatedGen = ZoomAnimationGeneratorFactory.createZoomAnimation(
+                builder,
+                0.005,  // Zoom initial
+                0.85,   // Facteur de zoom
+                30      // Nombre d'images
+        );
+
+        animatedGen.setOutputPath("mandelbrot_zoom.gif");
+        animatedGen.saveImage();
+        System.out.println("Animation GIF générée : mandelbrot_zoom.gif");
+    }
+
+    private static void generateJuliaRotationGif() {
+        FractalGeneratorBuilder builder = new FractalGeneratorBuilder();
+        builder.setSize(800, 600);
+        builder.setMaxIterations(150);
+        builder.setCenter(new Complex(0, 0));
+        builder.setZoom(0.004);
+        builder.setPalette(ColorPalette.GRAYSCALE);
+        builder.setSequence(ComplexSequenceType.JULIA.getSequenceFactory());
+
+        int frameCount = 36;
+        double angleStep = (2 * Math.PI) / frameCount;
+
+        AnimatedFractalGenerator animatedGen = RotationAnimationGeneratorFactory.createRotationAnimation(
+                builder,
+                new Complex(0.7885, 0), // Constant c initiale pour Julia
+                angleStep,
+                frameCount
+        );
+
+        animatedGen.setOutputPath("julia_rotation.gif");
+        animatedGen.saveImage();
+        System.out.println("Animation GIF générée : julia_rotation.gif");
     }
 }

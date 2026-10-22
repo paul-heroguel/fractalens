@@ -10,7 +10,7 @@ public class ZoomAnimationGeneratorFactory {
     }
 
     /**
-     * Surcharge à 3 arguments utilisant 5 images par défaut (attendu par le test).
+     * Surcharge à 3 arguments utilisant 5 images par défaut.
      */
     public static AnimatedFractalGenerator createZoomAnimation(
             FractalGeneratorBuilder baseBuilder,

@@ -67,3 +67,7 @@ dependencies {
     testImplementation libs.junit.jupiter
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
+
+dependencies {
+    implementation 'com.madgag:animated-gif-lib:1.4'
+}
