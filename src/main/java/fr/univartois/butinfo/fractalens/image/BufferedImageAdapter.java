@@ -37,6 +37,11 @@ public class BufferedImageAdapter implements IFractalImage {
         ImageIO.write(image, "png", new File(path));
     }
 
+    @Override
+    public BufferedImage asBufferedImage() {
+        return this.image;
+    }
+
     public BufferedImage getBufferedImage() {
         return image;
     }

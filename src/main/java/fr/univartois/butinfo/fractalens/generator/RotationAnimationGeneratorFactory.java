@@ -14,32 +14,20 @@ import fr.univartois.butinfo.fractalens.complex.sequence.JuliaSequence;
  */
 public final class RotationAnimationGeneratorFactory {
 
-    /**
-     * Disables instantiation of this utility class.
-     */
     private RotationAnimationGeneratorFactory() {
-
+        // Constructeur privé
     }
 
-    /**
-     * Creates an animation of a Julia fractal in which the constant c rotates.
-     *
-     * @param baseBuilder The builder configuring the common properties of the images.
-     * @param constant The constant c used for the first image.
-     * @param angleStep The angle (in radians) added between two successive images.
-     * @param frameCount The number of images in the animation.
-     *
-     * @return The composite generator containing all the images of the animation.
-     */
     public static AnimatedFractalGenerator createRotationAnimation(
             FractalGeneratorBuilder baseBuilder,
             IComplex constant,
             double angleStep,
             int frameCount) {
+
         AnimatedFractalGenerator composite = new AnimatedFractalGenerator();
 
         for (int i = 0; i < frameCount; i++) {
-            // rotation of angle θ = i * angleStep: c * (cos(θ) + i sin(θ))
+            // Rotation d'angle θ = i * angleStep
             double angle = i * angleStep;
             IComplex rotation = new Complex(Math.cos(angle), Math.sin(angle));
             IComplex rotatedConstant = constant.multiply(rotation);

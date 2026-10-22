@@ -1,5 +1,6 @@
 /*
  * FractaLens - A Fractal Generator Library Developed in Lens.
+ *
  * Copyright (c) 2022-2026 Romain Wallon - Université d'Artois.
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -14,16 +15,17 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
- * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
- * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
- * OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
- * USE OR OTHER DEALINGS IN THE SOFTWARE.
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
  */
 
 package fr.univartois.butinfo.fractalens.image;
 
 import java.awt.Color;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 /**
@@ -31,7 +33,6 @@ import java.io.IOException;
  * drawn.
  *
  * @author Romain Wallon
- *
  * @version 0.1.0
  */
 public interface IFractalImage {
@@ -46,7 +47,7 @@ public interface IFractalImage {
     /**
      * Gives the width of this image, measured in pixels.
      *
-     * @return The witdh of this image.
+     * @return The width of this image.
      */
     int getWidth();
 
@@ -67,5 +68,12 @@ public interface IFractalImage {
      * @throws IOException If an I/O error occurs when writing the file.
      */
     void saveAs(String path) throws IOException;
+
+    /**
+     * Returns this fractal image as a standard {@link BufferedImage}.
+     *
+     * @return The underlying {@link BufferedImage}.
+     */
+    BufferedImage asBufferedImage();
 
 }
