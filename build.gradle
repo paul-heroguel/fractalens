@@ -32,6 +32,7 @@ dependencies {
     // Dependencies for unit tests.
     testImplementation libs.junit.jupiter
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
 }
 
 // The configuration of JUnit Jupiter for unit tests.
@@ -59,4 +60,10 @@ sonar {
 // Allow the program to read user input in the terminal.
 tasks.named('run') {
     standardInput = System.in
+}
+dependencies {
+    implementation 'com.madgag:animated-gif-lib:1.4'
+
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
