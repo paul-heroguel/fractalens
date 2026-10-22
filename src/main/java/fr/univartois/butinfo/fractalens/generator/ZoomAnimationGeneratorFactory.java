@@ -9,6 +9,8 @@ public class ZoomAnimationGeneratorFactory {
         // Utility class
     }
 
+
+
     /**
      * Creates an AnimatedFractalGenerator configured with a progressive zoom.
      *
@@ -20,17 +22,16 @@ public class ZoomAnimationGeneratorFactory {
      */
     public static AnimatedFractalGenerator createZoomAnimation(
             FractalGeneratorBuilder baseBuilder,
-            double initialScale,
-            double zoomFactor,
-            int frameCount) {
+            double initialScale,//niveau de zoom de depart
+            double zoomFactor,//multiplicateur par etape
+            int frameCount) {//nombre d'images
 
         AnimatedFractalGenerator composite = new AnimatedFractalGenerator();
-        double currentScale = initialScale;
-
-        for (int i = 0; i < frameCount; i++) {
-            baseBuilder.setZoom(currentScale);
-            composite.addGenerator(baseBuilder.build());
-            currentScale *= zoomFactor;
+        double currentScale = initialScale;//init zoom
+        for (int i = 0; i < frameCount; i++) {//execute boucle n fois pour fabriquer les images
+            baseBuilder.setZoom(currentScale);//maj du builder
+            composite.addGenerator(baseBuilder.build());//création nouvea FractalGenerator
+            currentScale *= zoomFactor;//calcul prochain zoom
         }
 
         return composite;
