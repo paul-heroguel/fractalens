@@ -1,5 +1,7 @@
 package fr.univartois.butinfo.fractalens.generator;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.BiFunction;
 
 import fr.univartois.butinfo.fractalens.color.ColorPalette;
@@ -14,7 +16,7 @@ import fr.univartois.butinfo.fractalens.complex.sequence.ComplexSequenceType;
 import fr.univartois.butinfo.fractalens.complex.sequence.IComplexSequence;
 
 /**
- * Builder permettant de configurer un générateur de fractales.
+ * Builder permettant de configurer un générateur de fractales ou une animation GIF.
  */
 public class FractalGeneratorBuilder {
 
@@ -203,6 +205,59 @@ public class FractalGeneratorBuilder {
         }
 
         return new FractalGenerator(this);
+    }
+
+    /**
+     * Construit une animation GIF de zoom sur la fractale.
+     *
+     * @param nbFrames nombre d'images dans l'animation
+     * @param zoomFactor facteur de réduction du zoom (0 < factor < 1)
+     * @param delay délai entre chaque image (en centièmes de seconde)
+     * @param loop si l'animation doit tourner en boucle
+     * @return un AnimatedGifGenerator configuré
+     */
+    public AnimatedGifGenerator buildZoomAnimation(
+            int nbFrames,
+            double zoomFactor,
+            int delay,
+            boolean loop) {
+
+        List<IFractalGenerator> generators = new ArrayList<>();
+        double currentZoom = this.zoom;
+
+        for (int i = 0; i < nbFrames; i++) {
+            FractalGenerator frameGenerator = new FractalGeneratorBuilder()
+                    .setSize(width, height)
+                    .setMaxIterations(maxIterations)
+                    .setZoom(currentZoom)
+                    .setCenter(center)
+                    .setSequence(sequenceFactory)
+                    .setPalette(palette)
+                    .setOutputPath("frame_" + i + ".png")
+                    .build();
+
+            generators.add(frameGenerator);
+            currentZoom *= zoomFactor;
+        }
+
+        return new AnimatedGifGenerator(generators, outputPath, delay, loop);
+    }
+
+    /**
+     * Construit une animation GIF de rotation pour la fractale de Julia
+     * en utilisant la fabrique dédiée.
+     *
+     * @param constant La constante c initiale de Julia.
+     * @param angleStep Le pas d'angle (en radians) entre deux images.
+     * @param frameCount Le nombre d'images dans l'animation.
+     * @return L'AnimatedGifGenerator configuré.
+     */
+    public AnimatedFractalGenerator buildRotationAnimation(
+            IComplex constant,
+            double angleStep,
+            int frameCount) {
+        return RotationAnimationGeneratorFactory.createRotationAnimation(
+                this, constant, angleStep, frameCount);
     }
 
     int getWidth() {

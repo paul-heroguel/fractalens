@@ -29,7 +29,7 @@ class AnimatedFractalGeneratorTest {
 
     @Test
     void testZoomAnimationFactory() {
-        AnimatedFractalGenerator animation = ZoomAnimationGeneratorFactory.createZoomAnimation(builder, 0.004, 0.9, 5);
+        AnimatedFractalGenerator animation = ZoomAnimationGeneratorFactory.createZoomAnimation(builder, 0.004, 0.9);
         assertEquals(5, animation.getGenerators().size());//verifie que les generateur ont ete crées
     }
 }
