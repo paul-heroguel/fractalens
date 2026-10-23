@@ -56,7 +56,7 @@ jacoco {
 sonar {
     properties {
         property("sonar.host.url", "https://sonarqube.univ-artois.fr")
-        property("sonar.projectKey", "fractalens")
+        property("sonar.projectKey", "fractalens-groupe8-abphak")
     }
 }
 
