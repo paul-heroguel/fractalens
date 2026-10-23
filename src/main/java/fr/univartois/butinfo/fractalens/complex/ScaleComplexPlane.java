@@ -1,9 +1,11 @@
 package fr.univartois.butinfo.fractalens.complex;
 
 /**
- * The ScaleComplexPlane class decorates an IComplexPlane to apply a zoom factor.
+ * The ScaleComplexPlane class is a decorator of a complex plane which applies a zoom, by
+ * multiplying each complex number by a scale factor.
  *
  * @author Aissa Bezzaouya
+ *
  * @version 0.1.0
  */
 public class ScaleComplexPlane implements IComplexPlane {
@@ -14,21 +16,29 @@ public class ScaleComplexPlane implements IComplexPlane {
     private final IComplexPlane plane;
 
     /**
-     * The zoom scale factor.
+     * The scale factor applied to the complex numbers.
      */
     private final double scale;
 
     /**
-     * Constructs a new ScaleComplexPlane.
+     * Creates a new ScaleComplexPlane.
      *
      * @param plane The complex plane to decorate.
-     * @param scale The zoom factor to apply.
+     * @param scale The scale factor to apply.
      */
     public ScaleComplexPlane(IComplexPlane plane, double scale) {
         this.plane = plane;
         this.scale = scale;
     }
 
+    /**
+     * Gives the complex number associated to a pixel, multiplied by the scale factor.
+     *
+     * @param row The row of the pixel.
+     * @param column The column of the pixel.
+     *
+     * @return The complex number associated to the pixel.
+     */
     @Override
     public IComplex asComplex(int row, int column) {
         IComplex original = plane.asComplex(row, column);
