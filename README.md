@@ -194,7 +194,8 @@ ComplexSequenceType --> IComplexSequence : << creates >>
 
 
 ### Part 2: Color Palettes, Image Generation, Animations, and CLI
-```
+
+```plantuml
 @startuml
 hide empty members
 
