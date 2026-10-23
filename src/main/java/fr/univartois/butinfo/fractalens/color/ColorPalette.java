@@ -62,7 +62,19 @@ public enum ColorPalette {
      */
     INVERTED_NATURE(maxIter -> new InvertedColorPaletteDecorator(
             new GradientColorPalette(Color.GREEN, Color.YELLOW)
-    ));
+    )),
+
+    /**
+     * Gradient from light yellow to dark purple.
+     */
+    SUNSET_GRADIENT(maxIter -> new GradientColorPalette(
+            new Color(255, 220, 100), new Color(100, 20, 120))),
+
+    /**
+     * Gradient from dark blue to pink.
+     */
+    PINK_GRADIENT(maxIter -> new GradientColorPalette(
+            new Color(20, 20, 80), new Color(255, 100, 180)));
 
     /**
      * The function creating the color palette from the maximum number of iterations.
