@@ -8,6 +8,13 @@ import org.junit.jupiter.api.Test;
 import fr.univartois.butinfo.fractalens.complex.Complex;
 import fr.univartois.butinfo.fractalens.complex.IComplex;
 
+/**
+ * The MandelbrotGeneralizedSequenceTest class tests the {@link MandelbrotGeneralizedSequence} class.
+ *
+ * @author Aya Khemmou
+ *
+ * @version 0.1.0
+ */
 class MandelbrotGeneralizedSequenceTest {
 
     @Test
