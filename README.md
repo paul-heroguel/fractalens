@@ -363,6 +363,75 @@ ZoomAnimationGeneratorFactory --> FractalGeneratorBuilder : << uses >>
 RotationAnimationGeneratorFactory --> FractalGeneratorBuilder : << uses >>
 ```
 
+## Command-line usage
+
+The application is run from the command line. The options are read with the
+[picocli](https://picocli.info) library, and the fractal generator is then configured
+with `FractalGeneratorBuilder`.
+
+With Gradle, the options are given after `--args`:
+
+```bash
+./gradlew run --args="-f MANDELBROT -w 800 -h 600 -o mandelbrot.png"
+```
+
+If no option is given, or if an option is wrong, the help message is displayed.
+It can also be displayed with `--help` (`-h` is used for the height of the image).
+
+| Option                         | Description                                                 | Default       |
+|--------------------------------|-------------------------------------------------------------|---------------|
+| `-f`, `--fractal-name <name>`  | The name of the fractal (a constant of `ComplexSequenceType`) | `JULIA`     |
+| `-h`, `--height <pixels>`      | The height of the image, in pixels                          | `600`         |
+| `-w`, `--width <pixels>`       | The width of the image, in pixels                           | `800`         |
+| `-s`, `--scale <zoom>`         | The scale to apply on the image                             | `0.004`       |
+| `-x`, `--focus-x <number>`     | The real part of the center of the image                    | `0`           |
+| `-y`, `--focus-y <number>`     | The imaginary part of the center of the image               | `0`           |
+| `-n`, `--nb-iterations <number>` | The maximum number of iterations                          | `100`         |
+| `-p`, `--palette-name <name>`  | The name of the palette (a constant of `ColorPalette`)      | `GRAYSCALE`   |
+| `-t`, `--type <type>`          | `IMAGE` (single image), `ZOOM` (progressive zoom) or `ROTATION` | `IMAGE`   |
+| `-i`, `--image-count <number>` | The number of images to generate for the animations         | `30`          |
+| `-o`, `--output <file>`        | The name of the output file                                 | `fractal.png` |
+| `--help`                       | Shows the help message                                      |               |
+
+The names of the fractals and of the palettes can also be written in lower case.
+
+- Fractals: `JULIA`, `JULIA_SPIRAL`, `MANDELBROT`, `MULTI_JULIA`, `MULTIBROT`,
+  `BURNING_SHIP`, `GENERALIZED_BURNING_SHIP`, `TRICORN`, `GENERALIZED_TRICORN`, `CUBIC`.
+- Palettes: `GRAYSCALE`, `INVERTED_GRAYSCALE`, `FIRE_GRADIENT`, `OCEAN_GRADIENT`,
+  `NEON_GRADIENT`, `RED_MASK`, `GREEN_MASK`, `BLUE_MASK`, `FIXED_PALETTE`,
+  `INVERTED_NATURE`, `SUNSET_GRADIENT`, `PINK_GRADIENT`.
+
+For a zoom, the scale is multiplied by 0.95 between two images. For a rotation, the
+constant c of the Julia sequence starts at 0.7885 + 0i and makes a full turn.
+
+### Images of the SAÉ
+
+```bash
+# Sprint 2: Julia (c = -0.4 + 0.6i) in grayscale
+./gradlew run --args="-f JULIA -w 800 -h 600 -n 100 -s 0.004 -p GRAYSCALE -o julia.png"
+
+# Sprint 3: Julia (c = -0.4 + 0.6i) with an inverted palette
+./gradlew run --args="-f JULIA -w 800 -h 800 -n 250 -s 0.001 -x 0.1 -y 0.6 -p INVERTED_GRAYSCALE -o julia1.png"
+
+# Sprint 3: Julia (c = 0.285 + 0.01i) with a mask
+./gradlew run --args="-f JULIA_SPIRAL -w 800 -h 800 -n 250 -s 0.001 -x -0.47 -y -0.21 -p RED_MASK -o julia2.png"
+
+# Sprint 4: Mandelbrot
+./gradlew run --args="-f MANDELBROT -w 600 -h 800 -n 250 -s 0.001 -x -0.75 -y 0 -o mandelbrot.png"
+
+# Sprint 4: Burning Ship
+./gradlew run --args="-f BURNING_SHIP -w 800 -h 800 -n 64 -s 0.0001 -x -1.755 -y -0.03 -p SUNSET_GRADIENT -o burning-ship.png"
+
+# Sprint 4: sequence defined with a lambda expression (z^3 + c)
+./gradlew run --args="-f CUBIC -w 800 -h 800 -n 150 -s 0.003 -p PINK_GRADIENT -o fractal-lambda.png"
+
+# Sprint 6: zoom on the Mandelbrot fractal
+./gradlew run --args="-f MANDELBROT -t ZOOM -i 90 -w 800 -h 600 -n 150 -s 0.005 -x -0.743643887037151 -y 0.131825904205330 -p OCEAN_GRADIENT -o mandelbrot_zoom.gif"
+
+# Sprint 6: rotation of the Julia fractal (c = 0.7885 + 0i)
+./gradlew run --args="-f JULIA -t ROTATION -i 36 -w 800 -h 600 -n 150 -s 0.004 -p FIXED_PALETTE -o julia_rotation.gif"
+```
+
 ## Feature list
 
 | Features                                    | Design Pattern(s) (?)        | Author(s)                    |
@@ -395,7 +464,7 @@ RotationAnimationGeneratorFactory --> FractalGeneratorBuilder : << uses >>
 | Rotation-based animated image generation    | Composite, Static Factory    | Paul Heroguel                |
 | Animated GIF generation                     | Composite                    | Aya Khemmou                  |
 | Configuration of the fractal generator      | Builder                      | Aya Khemmou, Aïssa Bezzaouya |
-| Command-line interface                      |                              |                              |
+| Command-line interface                      |                              | Paul Heroguel                |
 
 ## Team
 
