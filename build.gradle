@@ -29,6 +29,9 @@ repositories {
 
 // The dependencies of the project.
 dependencies {
+    // Library used to parse the command-line options.
+    implementation 'info.picocli:picocli:4.7.7'
+
     // Dependencies for unit tests.
     testImplementation libs.junit.jupiter
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
