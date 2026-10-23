@@ -10,7 +10,10 @@ transformations.
 
 This library is composed of the following classes:
 
+### Part 1: Complex Numbers, Planes, and Sequences
+
 ```plantuml
+@startuml
 hide empty members
 
 ' --------------- '
@@ -120,6 +123,15 @@ class JuliaSequence extends AbstractComplexSequence {
     + computeNext(previous : IComplex) : IComplex
 }
 
+class GenericComplexSequence implements IComplexSequence {
+    - z0 : IComplex
+    - nextFunction : BinaryOperator<IComplex>
+    - maxIterations : int
+    + GenericComplexSequence(z0 : IComplex, nextFunction : BinaryOperator<IComplex>, maxIterations : int)
+    + computeNext(previous : IComplex) : IComplex
+    + iterator() : Iterator<IComplex>
+}
+
 class MultiJuliaSequence extends GenericComplexSequence {
     + MultiJuliaSequence(z0 : IComplex, c : IComplex, p : int, maxIterations : int)
 }
@@ -157,17 +169,8 @@ class TricornSequence extends AbstractComplexSequence {
 class GeneralizedTricornSequence extends AbstractComplexSequence {
     - constant : IComplex
     - power : int
-    + GeneralizedTricornSequence(initialComplex : IComplex, constant : IComplex, power : int, maxIterations : int)
+    + GeneralizedTricornSequence(initial : IComplex, constant : IComplex, power : int, maxIterations : int)
     + computeNext(previous : IComplex) : IComplex
-}
-
-class GenericComplexSequence implements IComplexSequence {
-    - z0 : IComplex
-    - nextFunction : BinaryOperator<IComplex>
-    - maxIterations : int
-    + GenericComplexSequence(z0 : IComplex, nextFunction : BinaryOperator<IComplex>, maxIterations : int)
-    + computeNext(previous : IComplex) : IComplex
-    + iterator() : Iterator<IComplex>
 }
 
 enum ComplexSequenceType {
@@ -181,11 +184,20 @@ enum ComplexSequenceType {
     TRICORN
     GENERALIZED_TRICORN
     CUBIC
-    - sequenceFactory : BiFunction<IComplex, Integer, IComplexSequence>
-    + getSequenceFactory() : BiFunction<IComplex, Integer, IComplexSequence>
+    - sequenceFactory : BiFunction
+    + getSequenceFactory() : BiFunction
 }
 
 ComplexSequenceType --> IComplexSequence : << creates >>
+@enduml
+```
+
+
+### Part 2: Color Palettes, Image Generation, Animations, and CLI
+
+```plantuml
+@startuml
+hide empty members
 
 ' -------------- '
 ' Color Palettes '
@@ -286,16 +298,12 @@ interface IFractalGenerator {
 }
 
 IFractalGenerator --> IFractalImage : << produces >>
-IFractalGenerator --> IComplexSequence : << uses >>
 
 class FractalGenerator implements IFractalGenerator {
     - {static} LOGGER : Logger
     - width : int
     - height : int
-    - plane : IComplexPlane
-    - sequenceFactory : BiFunction<IComplex, Integer, IComplexSequence>
     - maxIterations : int
-    - palette : IColorPalette
     - outputPath : String
     - image : IFractalImage
 
@@ -305,8 +313,6 @@ class FractalGenerator implements IFractalGenerator {
     + saveImage() : void
 }
 
-FractalGenerator --> IComplexPlane : << uses >>
-FractalGenerator --> IColorPalette : << uses >>
 FractalGenerator --> BufferedImageAdapter : << creates >>
 
 class FractalGeneratorBuilder {
@@ -314,28 +320,19 @@ class FractalGeneratorBuilder {
     - height : int
     - maxIterations : int
     - zoom : double
-    - center : IComplex
-    - palette : IColorPalette
     - paletteType : ColorPalette
     - outputPath : String
-    - sequenceFactory : BiFunction<IComplex, Integer, IComplexSequence>
 
     + setSize(width : int, height : int) : FractalGeneratorBuilder
     + setMaxIterations(maxIterations : int) : FractalGeneratorBuilder
     + setZoom(zoom : double) : FractalGeneratorBuilder
-    + setCenter(center : IComplex) : FractalGeneratorBuilder
-    + setPalette(palette : IColorPalette) : FractalGeneratorBuilder
-    + setPalette(palette : ColorPalette) : FractalGeneratorBuilder
     + setOutputPath(outputPath : String) : FractalGeneratorBuilder
-    + setSequence(sequenceFactory : BiFunction<IComplex, Integer, IComplexSequence>) : FractalGeneratorBuilder
-    + setSequence(type : ComplexSequenceType) : FractalGeneratorBuilder
     + build() : FractalGenerator
     + buildZoomAnimation(nbFrames : int, zoomFactor : double, delay : int, loop : boolean) : AnimatedGifGenerator
-    + buildRotationAnimation(constant : IComplex, angleStep : double, frameCount : int) : AnimatedFractalGenerator
+    + buildRotationAnimation(angleStep : double, frameCount : int) : AnimatedFractalGenerator
 }
 
 FractalGeneratorBuilder --> FractalGenerator : << builds >>
-FractalGeneratorBuilder --> ComplexSequenceType : << uses >>
 FractalGeneratorBuilder --> ColorPalette : << uses >>
 
 ' ---------- '
@@ -374,7 +371,7 @@ class ZoomAnimationGeneratorFactory {
 }
 
 class RotationAnimationGeneratorFactory {
-    + {static} createRotationAnimation(baseBuilder : FractalGeneratorBuilder, constant : IComplex, angleStep : double, frameCount : int) : AnimatedFractalGenerator
+    + {static} createRotationAnimation(baseBuilder : FractalGeneratorBuilder, angleStep : double, frameCount : int) : AnimatedFractalGenerator
 }
 
 ZoomAnimationGeneratorFactory --> AnimatedFractalGenerator : << creates >>
@@ -397,14 +394,12 @@ enum ImageType {
 class Fractalens {
     - {static} ZOOM_FACTOR : double
     - {static} ROTATION_CONSTANT : double
-    - fractalName : ComplexSequenceType
     - height : int
     - width : int
     - scale : double
     - focusX : double
     - focusY : double
     - nbIterations : int
-    - paletteName : ColorPalette
     - type : ImageType
     - imageCount : int
     - output : String
@@ -421,11 +416,11 @@ class Fractalens {
 
 Fractalens ..|> "Callable<Integer>"
 Fractalens --> ImageType : << uses >>
-Fractalens --> ComplexSequenceType : << uses >>
 Fractalens --> ColorPalette : << uses >>
 Fractalens --> FractalGeneratorBuilder : << configures >>
 Fractalens --> ZoomAnimationGeneratorFactory : << uses >>
 Fractalens --> RotationAnimationGeneratorFactory : << uses >>
+@enduml
 ```
 
 ## Command-line usage
@@ -530,6 +525,7 @@ constant c of the Julia sequence starts at 0.7885 + 0i and makes a full turn.
 | Inverted color palette                      | Decorator                    | Adam Bierent                 |
 | Gradient-based color palette                | Strategy                     | Paul Heroguel                |
 | Predefined color palette                    | Strategy                     | Aya Khemmou                  |
+| Cosine-based color palette (in a loop)      | Strategy                     | Paul Heroguel                |
 | Enumeration of the color palettes           |                              | Adam Bierent                 |
 | `BufferedImage` used as an `IFractalImage`  | Adapter                      | Adam Bierent                 |
 | Static image generation                     |                              | Paul Heroguel                |
