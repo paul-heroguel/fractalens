@@ -13,26 +13,57 @@ import fr.univartois.butinfo.fractalens.image.BufferedImageAdapter;
 import fr.univartois.butinfo.fractalens.image.IFractalImage;
 
 /**
- * Generates a fractal image by evaluating a complex sequence on each pixel.
+ * The FractalGenerator class generates a fractal image by evaluating a complex sequence on
+ * each pixel, and by choosing the color of the pixel from the number of iterations
+ * performed before the sequence diverges.
+ *
+ * @author Paul Heroguel
+ *
+ * @version 0.1.0
  */
 public class FractalGenerator implements IFractalGenerator {
 
+    /**
+     * The width of the image, measured in pixels.
+     */
     private final int width;
+    /**
+     * The height of the image, measured in pixels.
+     */
     private final int height;
+    /**
+     * The complex plane associating a complex number to each pixel.
+     */
     private final IComplexPlane plane;
 
+    /**
+     * The function creating the sequence to evaluate from its first term and the
+     * maximum number of terms.
+     */
     private final BiFunction<IComplex, Integer, IComplexSequence> sequenceFactory;
 
+    /**
+     * The maximum number of iterations to perform on each sequence.
+     */
     private final int maxIterations;
+    /**
+     * The color palette used to choose the color of each pixel.
+     */
     private final IColorPalette palette;
+    /**
+     * The path of the file in which to save the image.
+     */
     private final String outputPath;
 
+    /**
+     * The last generated image.
+     */
     private IFractalImage image;
 
     /**
-     * Creates a generator using its builder.
+     * Creates a new FractalGenerator from its builder.
      *
-     * @param builder the builder containing the configuration
+     * @param builder The builder containing the configuration of the generator.
      */
     public FractalGenerator(FractalGeneratorBuilder builder) {
         this.width = builder.getWidth();
@@ -45,9 +76,9 @@ public class FractalGenerator implements IFractalGenerator {
     }
 
     /**
-     * Generates a full fractal image.
+     * Generates a full fractal image, by computing the color of each pixel.
      *
-     * @return the generated image
+     * @return The generated image.
      */
     @Override
     public IFractalImage generateImage() {
@@ -64,11 +95,13 @@ public class FractalGenerator implements IFractalGenerator {
     }
 
     /**
-     * Computes the color of a given pixel.
+     * Computes the color of a given pixel, by counting the number of terms of the
+     * sequence starting at this pixel before it diverges.
      *
-     * @param row the row of the pixel
-     * @param column the column of the pixel
-     * @return the computed color
+     * @param row The row of the pixel.
+     * @param column The column of the pixel.
+     *
+     * @return The computed color for the pixel.
      */
     @Override
     public Color computePixelColor(int row, int column) {
@@ -85,7 +118,9 @@ public class FractalGenerator implements IFractalGenerator {
     }
 
     /**
-     * Saves the generated image.
+     * Saves the generated image in the output file.
+     *
+     * @throws IllegalStateException If the image has not been generated yet.
      */
     @Override
     public void saveImage() {
