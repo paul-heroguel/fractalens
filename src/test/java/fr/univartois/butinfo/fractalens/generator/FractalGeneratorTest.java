@@ -1,6 +1,8 @@
 package fr.univartois.butinfo.fractalens.generator;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.Color;
@@ -112,5 +114,22 @@ class FractalGeneratorTest {
         generator.saveImage();
 
         assertTrue(file.exists());
+    }
+
+    /**
+     * Tests that saving the image in a folder which does not exist does not stop the
+     * program: the error is only written in the log.
+     *
+     * @param folder A temporary folder in which the missing folder is searched.
+     */
+    @Test
+    void testSaveImageInMissingFolder(@TempDir Path folder) {
+        File file = folder.resolve("missing").resolve("fractal.png").toFile();
+        FractalGenerator generator = createGenerator(file.getPath());
+
+        generator.generateImage();
+
+        assertDoesNotThrow(generator::saveImage);
+        assertFalse(file.exists());
     }
 }

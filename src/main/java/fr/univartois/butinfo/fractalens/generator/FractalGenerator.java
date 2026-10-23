@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.function.BiFunction;
+import java.util.logging.Logger;
 
 import fr.univartois.butinfo.fractalens.color.IColorPalette;
 import fr.univartois.butinfo.fractalens.complex.IComplex;
@@ -22,6 +23,11 @@ import fr.univartois.butinfo.fractalens.image.IFractalImage;
  * @version 0.1.0
  */
 public class FractalGenerator implements IFractalGenerator {
+
+    /**
+     * The logger used to report the errors when saving the image.
+     */
+    private static final Logger LOGGER = Logger.getLogger(FractalGenerator.class.getName());
 
     /**
      * The width of the image, measured in pixels.
@@ -110,7 +116,7 @@ public class FractalGenerator implements IFractalGenerator {
 
         int nbIterations = 0;
 
-        for (IComplex term : sequence) {
+        for (var _ : sequence) {
             nbIterations++;
         }
 
@@ -131,8 +137,8 @@ public class FractalGenerator implements IFractalGenerator {
 
         try {
             image.saveAs(outputPath);
-        } catch (IOException e) {
-            System.err.println("Unable to save the image in " + outputPath);
+        } catch (IOException _) {
+            LOGGER.warning(() -> "Unable to save the image in " + outputPath);
         }
     }
 }

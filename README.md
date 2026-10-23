@@ -236,6 +236,15 @@ class InvertedColorPaletteDecorator implements IColorPalette {
     + getColor(nbIterations : int, maxIterations : int) : Color
 }
 
+class CosineColorPalette implements IColorPalette {
+    - period : double
+    - greenShift : double
+    - blueShift : double
+    + CosineColorPalette(period : double, greenShift : double, blueShift : double)
+    + getColor(nbIterations : int, maxIterations : int) : Color
+    - {static} component(t : double) : int
+}
+
 MaskColorPalette o--> "1" IColorPalette : - palette
 InvertedColorPaletteDecorator o--> "1" IColorPalette : - decoratedPalette
 
@@ -252,6 +261,7 @@ enum ColorPalette {
     INVERTED_NATURE
     SUNSET_GRADIENT
     PINK_GRADIENT
+    COPPER_ICE
     - factory : Function<Integer, IColorPalette>
     + createPalette(maxIterations : int) : IColorPalette
 }
@@ -449,7 +459,7 @@ The names of the fractals and of the palettes can also be written in lower case.
   `BURNING_SHIP`, `GENERALIZED_BURNING_SHIP`, `TRICORN`, `GENERALIZED_TRICORN`, `CUBIC`.
 - Palettes: `GRAYSCALE`, `INVERTED_GRAYSCALE`, `FIRE_GRADIENT`, `OCEAN_GRADIENT`,
   `NEON_GRADIENT`, `RED_MASK`, `GREEN_MASK`, `BLUE_MASK`, `FIXED_PALETTE`,
-  `INVERTED_NATURE`, `SUNSET_GRADIENT`, `PINK_GRADIENT`.
+  `INVERTED_NATURE`, `SUNSET_GRADIENT`, `PINK_GRADIENT`, `COPPER_ICE`.
 
 For a zoom, the scale is multiplied by 0.95 between two images. For a rotation, the
 constant c of the Julia sequence starts at 0.7885 + 0i and makes a full turn.
@@ -480,6 +490,15 @@ constant c of the Julia sequence starts at 0.7885 + 0i and makes a full turn.
 
 # Sprint 6: rotation of the Julia fractal (c = 0.7885 + 0i)
 ./gradlew run --args="-f JULIA -t ROTATION -i 36 -w 800 -h 600 -n 150 -s 0.004 -p FIXED_PALETTE -o julia_rotation.gif"
+
+# Bonus: a mini Mandelbrot hidden in the "elephant valley"
+./gradlew run --args="-f MANDELBROT -w 1200 -h 900 -n 400 -s 4.10273e-07 -x 0.2974852918394468 -y 0.018117499865544662 -p COPPER_ICE -o mandelbrot_elephant.png"
+
+# Bonus: the endless spiral around a fixed point of the Julia fractal (c = 0.285 + 0.01i)
+./gradlew run --args="-f JULIA_SPIRAL -w 1200 -h 900 -n 400 -s 4.4041e-05 -x 0.47353729561814784 -y 0.18894516327019664 -p COPPER_ICE -o julia_spiral.png"
+
+# Bonus: the whole fractal of the cubic sequence (z^3 + c)
+./gradlew run --args="-f CUBIC -w 1200 -h 900 -n 50 -s 0.0025 -p COPPER_ICE -o cubic.png"
 ```
 
 ## Feature list
@@ -506,6 +525,7 @@ constant c of the Julia sequence starts at 0.7885 + 0i and makes a full turn.
 | Inverted color palette                      | Decorator                    | Adam Bierent                 |
 | Gradient-based color palette                | Strategy                     | Paul Heroguel                |
 | Predefined color palette                    | Strategy                     | Aya Khemmou                  |
+| Cosine-based color palette (in a loop)      | Strategy                     | Paul Heroguel                |
 | Enumeration of the color palettes           |                              | Adam Bierent                 |
 | `BufferedImage` used as an `IFractalImage`  | Adapter                      | Adam Bierent                 |
 | Static image generation                     |                              | Paul Heroguel                |
