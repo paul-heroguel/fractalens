@@ -10,6 +10,13 @@ import org.junit.jupiter.api.Test;
 import fr.univartois.butinfo.fractalens.complex.Complex;
 import fr.univartois.butinfo.fractalens.complex.sequence.JuliaSequence;
 
+/**
+ * The RotationAnimationGeneratorFactoryTest class tests the {@link RotationAnimationGeneratorFactory} class.
+ *
+ * @author Paul Heroguel
+ *
+ * @version 0.1.0
+ */
 class RotationAnimationGeneratorFactoryTest {
 
     private FractalGeneratorBuilder builder;
