@@ -13,6 +13,7 @@ This library is composed of the following classes:
 ### Part 1: Complex Numbers, Planes, and Sequences
 
 ```plantuml
+@startuml
 hide empty members
 
 ' --------------- '
@@ -122,6 +123,15 @@ class JuliaSequence extends AbstractComplexSequence {
     + computeNext(previous : IComplex) : IComplex
 }
 
+class GenericComplexSequence implements IComplexSequence {
+    - z0 : IComplex
+    - nextFunction : BinaryOperator<IComplex>
+    - maxIterations : int
+    + GenericComplexSequence(z0 : IComplex, nextFunction : BinaryOperator<IComplex>, maxIterations : int)
+    + computeNext(previous : IComplex) : IComplex
+    + iterator() : Iterator<IComplex>
+}
+
 class MultiJuliaSequence extends GenericComplexSequence {
     + MultiJuliaSequence(z0 : IComplex, c : IComplex, p : int, maxIterations : int)
 }
@@ -163,15 +173,6 @@ class GeneralizedTricornSequence extends AbstractComplexSequence {
     + computeNext(previous : IComplex) : IComplex
 }
 
-class GenericComplexSequence implements IComplexSequence {
-    - z0 : IComplex
-    - nextFunction : BinaryOperator<IComplex>
-    - maxIterations : int
-    + GenericComplexSequence(z0 : IComplex, nextFunction : BinaryOperator<IComplex>, maxIterations : int)
-    + computeNext(previous : IComplex) : IComplex
-    + iterator() : Iterator<IComplex>
-}
-
 enum ComplexSequenceType {
     JULIA
     JULIA_SPIRAL
@@ -188,7 +189,9 @@ enum ComplexSequenceType {
 }
 
 ComplexSequenceType --> IComplexSequence : << creates >>
+@enduml
 
+@startuml
 hide empty members
 
 ' -------------- '
@@ -402,6 +405,8 @@ Fractalens --> ColorPalette : << uses >>
 Fractalens --> FractalGeneratorBuilder : << configures >>
 Fractalens --> ZoomAnimationGeneratorFactory : << uses >>
 Fractalens --> RotationAnimationGeneratorFactory : << uses >>
+@enduml
+```
 
 ## Command-line usage
 
