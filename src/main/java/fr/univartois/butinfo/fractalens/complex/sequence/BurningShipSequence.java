@@ -4,10 +4,11 @@ import fr.univartois.butinfo.fractalens.complex.Complex;
 import fr.univartois.butinfo.fractalens.complex.IComplex;
 
 /**
- * Represents the Burning Ship complex sequence.
- * Formula: z_{n+1} = (|Re(z_n)| + i * |Im(z_n)|)^2 + c
+ * The BurningShipSequence class represents the Burning Ship sequence:
+ * z(n+1) = (|Re(z(n))| + i|Im(z(n))|)^2 + c.
  *
  * @author Aissa Bezzaouya
+ *
  * @version 0.1.0
  */
 public class BurningShipSequence extends AbstractComplexSequence {
@@ -18,9 +19,9 @@ public class BurningShipSequence extends AbstractComplexSequence {
     private final IComplex constant;
 
     /**
-     * Constructs a new BurningShipSequence.
+     * Creates a new BurningShipSequence.
      *
-     * @param initial The initial term z0.
+     * @param initial The first term of the sequence (z0).
      * @param constant The constant c.
      * @param maxIterations The maximum number of iterations.
      */
@@ -29,6 +30,13 @@ public class BurningShipSequence extends AbstractComplexSequence {
         this.constant = constant;
     }
 
+    /**
+     * Computes the next term of the sequence: (|Re(z)| + i|Im(z)|)^2 + c.
+     *
+     * @param previous The previous term of the sequence.
+     *
+     * @return The next term of the sequence.
+     */
     @Override
     public IComplex computeNext(IComplex previous) {
         double absReal = Math.abs(previous.getRealPart());
