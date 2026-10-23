@@ -7,29 +7,36 @@ import org.junit.jupiter.api.Test;
 import fr.univartois.butinfo.fractalens.color.ColorPalette;
 import fr.univartois.butinfo.fractalens.complex.sequence.ComplexSequenceType;
 
+/**
+ * The AnimatedFractalGeneratorTest class tests the {@link AnimatedFractalGenerator} class.
+ *
+ * @author Adam Bierent
+ *
+ * @version 0.1.0
+ */
 class AnimatedFractalGeneratorTest {
 
     private FractalGeneratorBuilder builder;
 
-    @BeforeEach//avant chaque test
-    void setUp() {//pour ne pas avoir d'erreur
-        builder = new FractalGeneratorBuilder()//Instancie et un FractalGeneratorBuilder valide
-                .setSequence(ComplexSequenceType.MANDELBROT)//fourni une suite complexe
-                .setPalette(ColorPalette.GRAYSCALE);//fourni une palette
+    @BeforeEach // before each test
+    void setUp() { // creates a valid builder
+        builder = new FractalGeneratorBuilder()
+                .setSequence(ComplexSequenceType.MANDELBROT) // gives a complex sequence
+                .setPalette(ColorPalette.GRAYSCALE); // gives a color palette
     }
 
     @Test
     void testCompositeStructure() {
-        AnimatedFractalGenerator composite = new AnimatedFractalGenerator();//instancie objet et composite a tester
-        assertEquals(0, composite.getGenerators().size());//verifie composite = 0
-        composite.addGenerator(builder.build());//genere fractal via builder
-        assertEquals(1, composite.getGenerators().size());//verifie que liste = 1
-        assertNotNull(composite.getGenerators().get(0));//verfie que element pas nul
+        AnimatedFractalGenerator composite = new AnimatedFractalGenerator(); // the composite to test
+        assertEquals(0, composite.getGenerators().size()); // the composite is empty
+        composite.addGenerator(builder.build()); // adds a generator built with the builder
+        assertEquals(1, composite.getGenerators().size()); // the composite contains one generator
+        assertNotNull(composite.getGenerators().get(0)); // the generator is not null
     }
 
     @Test
     void testZoomAnimationFactory() {
         AnimatedFractalGenerator animation = ZoomAnimationGeneratorFactory.createZoomAnimation(builder, 0.004, 0.9);
-        assertEquals(5, animation.getGenerators().size());//verifie que les generateur ont ete crées
+        assertEquals(5, animation.getGenerators().size()); // all the generators have been created
     }
 }
