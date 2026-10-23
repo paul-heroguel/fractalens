@@ -52,6 +52,13 @@ jacoco {
     toolVersion = '0.8.15'
 }
 
+// The XML report is needed by SonarQube to read the coverage.
+jacocoTestReport {
+    reports {
+        xml.required = true
+    }
+}
+
 // The configuration of the SonarQube static analysis.
 sonar {
     properties {
