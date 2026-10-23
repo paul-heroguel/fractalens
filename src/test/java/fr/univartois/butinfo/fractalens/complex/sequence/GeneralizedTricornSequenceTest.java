@@ -6,6 +6,13 @@ import org.junit.jupiter.api.Test;
 
 import fr.univartois.butinfo.fractalens.complex.Complex;
 
+/**
+ * The GeneralizedTricornSequenceTest class tests the {@link GeneralizedTricornSequence} class.
+ *
+ * @author Paul Heroguel
+ *
+ * @version 0.1.0
+ */
 class GeneralizedTricornSequenceTest {
 
     @Test

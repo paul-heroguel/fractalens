@@ -35,6 +35,13 @@ public class GeneralizedTricornSequence extends AbstractComplexSequence {
         this.power = power;
     }
 
+    /**
+     * Computes the next term of the sequence: conjugate(z)^p + c.
+     *
+     * @param previous The previous term of the sequence.
+     *
+     * @return The next term of the sequence.
+     */
     @Override
     public IComplex computeNext(IComplex previous) {
 

@@ -1,16 +1,31 @@
 package fr.univartois.butinfo.fractalens.generator;
 
 /**
- * Fabrique permettant de créer une animation de zoom sur une fractale.
+ * The ZoomAnimationGeneratorFactory class creates zoom animations on a fractal: between
+ * two successive images, the scale is multiplied by a zoom factor.
+ *
+ * @author Adam Bierent
+ *
+ * @version 0.1.0
  */
 public class ZoomAnimationGeneratorFactory {
 
+    /**
+     * Disables instantiation of this utility class.
+     */
     private ZoomAnimationGeneratorFactory() {
-        // Constructeur privé
+        // utility class
     }
 
     /**
-     * Surcharge à 3 arguments utilisant 5 images par défaut.
+     * Creates a zoom animation with 5 images.
+     *
+     * @param baseBuilder The builder configuring the common properties of the images.
+     * @param initialScale The scale of the first image.
+     * @param zoomFactor The factor by which the scale is multiplied between two images
+     *        (between 0 and 1 to zoom in).
+     *
+     * @return The composite generator containing all the images of the animation.
      */
     public static AnimatedFractalGenerator createZoomAnimation(
             FractalGeneratorBuilder baseBuilder,
@@ -20,7 +35,15 @@ public class ZoomAnimationGeneratorFactory {
     }
 
     /**
-     * Méthode principale avec nombre d'images personnalisable.
+     * Creates a zoom animation.
+     *
+     * @param baseBuilder The builder configuring the common properties of the images.
+     * @param initialScale The scale of the first image.
+     * @param zoomFactor The factor by which the scale is multiplied between two images
+     *        (between 0 and 1 to zoom in).
+     * @param frameCount The number of images in the animation.
+     *
+     * @return The composite generator containing all the images of the animation.
      */
     public static AnimatedFractalGenerator createZoomAnimation(
             FractalGeneratorBuilder baseBuilder,

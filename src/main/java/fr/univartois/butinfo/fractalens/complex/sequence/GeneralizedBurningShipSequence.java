@@ -4,10 +4,11 @@ import fr.univartois.butinfo.fractalens.complex.Complex;
 import fr.univartois.butinfo.fractalens.complex.IComplex;
 
 /**
- * Represents the Generalized Burning Ship complex sequence with exponent p.
- * Formula: z_{n+1} = (|Re(z_n)| + i * |Im(z_n)|)^power + c
+ * The GeneralizedBurningShipSequence class represents the generalized Burning Ship
+ * sequence: z(n+1) = (|Re(z(n))| + i|Im(z(n))|)^p + c.
  *
  * @author Aissa Bezzaouya
+ *
  * @version 0.1.0
  */
 public class GeneralizedBurningShipSequence extends AbstractComplexSequence {
@@ -18,16 +19,16 @@ public class GeneralizedBurningShipSequence extends AbstractComplexSequence {
     private final IComplex constant;
 
     /**
-     * The power/exponent applied to the absolute complex number.
+     * The power p applied at each iteration.
      */
     private final int power;
 
     /**
-     * Constructs a new GeneralizedBurningShipSequence.
+     * Creates a new GeneralizedBurningShipSequence.
      *
-     * @param initial       The initial term z0.
-     * @param constant      The constant c.
-     * @param power         The exponent power p (p >= 2).
+     * @param initial The first term of the sequence (z0).
+     * @param constant The constant c.
+     * @param power The power p (at least 2).
      * @param maxIterations The maximum number of iterations.
      */
     public GeneralizedBurningShipSequence(IComplex initial, IComplex constant, int power, int maxIterations) {
@@ -36,6 +37,13 @@ public class GeneralizedBurningShipSequence extends AbstractComplexSequence {
         this.power = power;
     }
 
+    /**
+     * Computes the next term of the sequence: (|Re(z)| + i|Im(z)|)^p + c.
+     *
+     * @param previous The previous term of the sequence.
+     *
+     * @return The next term of the sequence.
+     */
     @Override
     public IComplex computeNext(IComplex previous) {
         double absReal = Math.abs(previous.getRealPart());
@@ -50,4 +58,3 @@ public class GeneralizedBurningShipSequence extends AbstractComplexSequence {
         return result.add(constant);
     }
 }
-

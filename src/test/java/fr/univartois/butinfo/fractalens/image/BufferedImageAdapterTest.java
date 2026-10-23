@@ -7,6 +7,13 @@ import java.awt.image.BufferedImage;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The BufferedImageAdapterTest class tests the {@link BufferedImageAdapter} class.
+ *
+ * @author Adam Bierent
+ *
+ * @version 0.1.0
+ */
 class BufferedImageAdapterTest {
 
     @Test

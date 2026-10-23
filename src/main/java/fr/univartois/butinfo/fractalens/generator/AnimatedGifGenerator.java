@@ -18,24 +18,46 @@ import fr.univartois.butinfo.fractalens.image.BufferedImageAdapter;
 import fr.univartois.butinfo.fractalens.image.IFractalImage;
 
 /**
- * Generates an animated GIF from several fractal generators.
+ * The AnimatedGifGenerator class generates an animated GIF from several fractal
+ * generators: each generator gives one image of the animation.
+ *
+ * @author Aya Khemmou
+ *
+ * @version 0.1.0
  */
 public class AnimatedGifGenerator implements IFractalGenerator {
 
+    /**
+     * The generators giving the images of the animation.
+     */
     private final List<IFractalGenerator> generators;
+    /**
+     * The path of the GIF file.
+     */
     private final String outputPath;
+    /**
+     * The delay between two images, in hundredths of a second.
+     */
     private final int delay;
+    /**
+     * Whether the animation loops.
+     */
     private final boolean loop;
 
+    /**
+     * The last generated image.
+     */
     private IFractalImage image;
 
     /**
      * Creates an animated GIF generator.
      *
-     * @param generators generators used to create the frames
-     * @param outputPath destination path of the GIF
-     * @param delay delay between frames in hundredths of a second
-     * @param loop whether the animation loops indefinitely
+     * @param generators The generators giving the images of the animation.
+     * @param outputPath The path of the GIF file.
+     * @param delay The delay between two images, in hundredths of a second.
+     * @param loop Whether the animation loops.
+     *
+     * @throws IllegalArgumentException If a parameter is invalid.
      */
     public AnimatedGifGenerator(
             List<IFractalGenerator> generators,
@@ -72,9 +94,9 @@ public class AnimatedGifGenerator implements IFractalGenerator {
     }
 
     /**
-     * Generates the first frame.
+     * Generates the first image of the animation.
      *
-     * @return the first generated image
+     * @return The first generated image.
      */
     @Override
     public IFractalImage generateImage() {
@@ -85,9 +107,10 @@ public class AnimatedGifGenerator implements IFractalGenerator {
     /**
      * Computes the color of a pixel using the first generator.
      *
-     * @param row pixel row
-     * @param column pixel column
-     * @return computed pixel color
+     * @param row The row of the pixel.
+     * @param column The column of the pixel.
+     *
+     * @return The color of the pixel.
      */
     @Override
     public Color computePixelColor(int row, int column) {
@@ -95,7 +118,9 @@ public class AnimatedGifGenerator implements IFractalGenerator {
     }
 
     /**
-     * Generates all frames and saves them as an animated GIF.
+     * Generates all the images and saves them in the animated GIF file.
+     *
+     * @throws IllegalStateException If the GIF file cannot be written.
      */
     @Override
     public void saveImage() {
@@ -118,6 +143,13 @@ public class AnimatedGifGenerator implements IFractalGenerator {
         }
     }
 
+    /**
+     * Writes the images in the GIF file.
+     *
+     * @param frames The images of the animation.
+     *
+     * @throws IOException If an I/O error occurs while writing the file.
+     */
     private void writeGif(List<BufferedImage> frames) throws IOException {
         var writers = ImageIO.getImageWritersBySuffix("gif");
 
@@ -159,6 +191,14 @@ public class AnimatedGifGenerator implements IFractalGenerator {
         }
     }
 
+    /**
+     * Sets the metadata of an image of the GIF (delay, and loop for the first image).
+     *
+     * @param metadata The metadata to configure.
+     * @param firstFrame Whether the image is the first one of the animation.
+     *
+     * @throws IOException If the metadata cannot be updated.
+     */
     private void configureMetadata(
             IIOMetadata metadata,
             boolean firstFrame) throws IOException {
@@ -194,6 +234,14 @@ public class AnimatedGifGenerator implements IFractalGenerator {
         metadata.setFromTree(format, root);
     }
 
+    /**
+     * Gives the child node with the given name, and creates it if it does not exist.
+     *
+     * @param root The parent node.
+     * @param name The name of the child node.
+     *
+     * @return The child node with the given name.
+     */
     private IIOMetadataNode getNode(
             IIOMetadataNode root,
             String name) {

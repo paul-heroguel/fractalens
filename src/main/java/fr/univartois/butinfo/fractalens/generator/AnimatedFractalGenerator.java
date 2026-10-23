@@ -10,17 +10,38 @@ import com.madgag.gif.fmsware.AnimatedGifEncoder;
 import fr.univartois.butinfo.fractalens.image.IFractalImage;
 
 /**
- * Composite implementation of IFractalGenerator to handle multiple sequential fractal frames
- * and export them as an animated GIF.
+ * The AnimatedFractalGenerator class is a composite of fractal generators: each generator
+ * gives one image of an animation, and all the images are saved together in an animated
+ * GIF.
+ *
+ * @author Adam Bierent
+ *
+ * @version 0.1.0
  */
 public class AnimatedFractalGenerator implements IFractalGenerator {
 
+    /**
+     * The generators giving the images of the animation.
+     */
     private final List<IFractalGenerator> generators = new ArrayList<>();
+    /**
+     * The path of the GIF file in which to save the animation.
+     */
     private String outputPath = "fractal.gif";
-    private int delayMs = 100; // Délai par défaut entre deux images (ex: 100 ms = 10 fps)
+    /**
+     * The delay between two images, in milliseconds (100 ms = 10 images per second).
+     */
+    private int delayMs = 100;
 
     /**
-     * Adds a generator frame to this composite.
+     * Creates a new AnimatedFractalGenerator, without any generator.
+     */
+    public AnimatedFractalGenerator() {
+        // nothing to initialize
+    }
+
+    /**
+     * Adds a generator, giving one more image to the animation.
      *
      * @param generator The generator to add.
      */
@@ -29,22 +50,37 @@ public class AnimatedFractalGenerator implements IFractalGenerator {
     }
 
     /**
-     * Gets all children generators stored in the composite.
+     * Gives the generators of this animation.
      *
-     * @return List of IFractalGenerator instances.
+     * @return The list of the generators.
      */
     public List<IFractalGenerator> getGenerators() {
         return generators;
     }
 
+    /**
+     * Sets the path of the GIF file in which to save the animation.
+     *
+     * @param outputPath The path of the GIF file.
+     */
     public void setOutputPath(String outputPath) {
         this.outputPath = outputPath;
     }
 
+    /**
+     * Sets the delay between two images.
+     *
+     * @param delayMs The delay between two images, in milliseconds.
+     */
     public void setDelayMs(int delayMs) {
         this.delayMs = delayMs;
     }
 
+    /**
+     * Generates the images of all the generators.
+     *
+     * @return The last generated image, or {@code null} if there is no generator.
+     */
     @Override
     public IFractalImage generateImage() {
         IFractalImage lastImage = null;
@@ -54,6 +90,14 @@ public class AnimatedFractalGenerator implements IFractalGenerator {
         return lastImage;
     }
 
+    /**
+     * Computes the color of a pixel in the first image of the animation.
+     *
+     * @param row The row of the pixel.
+     * @param column The column of the pixel.
+     *
+     * @return The color of the pixel.
+     */
     @Override
     public Color computePixelColor(int row, int column) {
         if (generators.isEmpty()) {
@@ -62,6 +106,9 @@ public class AnimatedFractalGenerator implements IFractalGenerator {
         return generators.get(0).computePixelColor(row, column);
     }
 
+    /**
+     * Generates all the images and saves them in an animated GIF file.
+     */
     @Override
     public void saveImage() {
         if (generators.isEmpty()) {
@@ -71,17 +118,17 @@ public class AnimatedFractalGenerator implements IFractalGenerator {
         AnimatedGifEncoder encoder = new AnimatedGifEncoder();
         encoder.start(outputPath);
         encoder.setDelay(delayMs);
-        encoder.setRepeat(0); // 0 = boucle infinie
+        encoder.setRepeat(0); // 0 = infinite loop
         encoder.setQuality(10);
 
         for (IFractalGenerator generator : generators) {
-            // Génère l'image pour chaque frame
+            // generates the image of this frame
             IFractalImage fractalImage = generator.generateImage();
 
-            // Convertit l'IFractalImage en BufferedImage
+            // converts the image into a BufferedImage
             BufferedImage bufferedImage = fractalImage.asBufferedImage();
 
-            // Ajoute la frame au GIF
+            // adds the frame to the GIF
             encoder.addFrame(bufferedImage);
         }
 

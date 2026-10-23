@@ -5,6 +5,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.awt.Color;
 import org.junit.jupiter.api.Test;
 
+/**
+ * The FixedColorPaletteTest class tests the {@link FixedColorPalette} class.
+ *
+ * @author Aya Khemmou
+ *
+ * @version 0.1.0
+ */
 class FixedColorPaletteTest {
 
     @Test

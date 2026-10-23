@@ -6,6 +6,13 @@ import java.awt.Color;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The GrayscaleColorPaletteTest class tests the {@link GrayscaleColorPalette} class.
+ *
+ * @author Adam Bierent
+ *
+ * @version 0.1.0
+ */
 class GrayscaleColorPaletteTest {
 
     @Test

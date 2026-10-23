@@ -16,30 +16,73 @@ import fr.univartois.butinfo.fractalens.complex.sequence.ComplexSequenceType;
 import fr.univartois.butinfo.fractalens.complex.sequence.IComplexSequence;
 
 /**
- * Builder permettant de configurer un générateur de fractales ou une animation GIF.
+ * The FractalGeneratorBuilder class configures a fractal generator step by step (Builder
+ * design pattern): sequence, number of iterations, size, zoom, center, color palette and
+ * output file.
+ *
+ * @author Aya Khemmou
+ *
+ * @version 0.1.0
  */
 public class FractalGeneratorBuilder {
 
+    /**
+     * The width of the image, measured in pixels.
+     */
     private int width = 800;
+    /**
+     * The height of the image, measured in pixels.
+     */
     private int height = 600;
+    /**
+     * The maximum number of iterations to perform on each sequence.
+     */
     private int maxIterations = 100;
+    /**
+     * The scale applied on the complex plane.
+     */
     private double zoom = 0.004;
 
+    /**
+     * The center of the image.
+     */
     private IComplex center = new Complex(0, 0);
 
+    /**
+     * The color palette used to color the pixels.
+     */
     private IColorPalette palette;
+    /**
+     * The predefined color palette chosen, if any (to recreate it when the number
+     * of iterations changes).
+     */
     private ColorPalette paletteType;
 
+    /**
+     * The path of the file in which to save the image.
+     */
     private String outputPath = "fractal.png";
 
+    /**
+     * The function creating the sequence to evaluate from its first term and the
+     * maximum number of terms.
+     */
     private BiFunction<IComplex, Integer, IComplexSequence> sequenceFactory;
 
     /**
-     * Définit les dimensions de l'image.
+     * Creates a new FractalGeneratorBuilder, with the default values.
+     */
+    public FractalGeneratorBuilder() {
+        // nothing to initialize
+    }
+
+    /**
+     * Sets the size of the image.
      *
-     * @param width largeur de l'image
-     * @param height hauteur de l'image
-     * @return ce builder
+     * @param width The width of the image, measured in pixels.
+     * @param height The height of the image, measured in pixels.
+     *
+     * @return This builder.
      */
     public FractalGeneratorBuilder setSize(int width, int height) {
         this.width = width;
@@ -48,15 +91,16 @@ public class FractalGeneratorBuilder {
     }
 
     /**
-     * Définit le nombre maximal d'itérations.
+     * Sets the maximum number of iterations.
      *
-     * @param maxIterations nombre maximal d'itérations
-     * @return ce builder
+     * @param maxIterations The maximum number of iterations.
+     *
+     * @return This builder.
      */
     public FractalGeneratorBuilder setMaxIterations(int maxIterations) {
         this.maxIterations = maxIterations;
 
-        // La palette sera recréée avec le nouveau nombre d'itérations.
+        // the predefined palette is recreated with the new number of iterations
         if (paletteType != null) {
             this.palette = paletteType.createPalette(maxIterations);
         }
@@ -65,10 +109,11 @@ public class FractalGeneratorBuilder {
     }
 
     /**
-     * Définit le zoom.
+     * Sets the scale applied on the complex plane.
      *
-     * @param zoom niveau de zoom
-     * @return ce builder
+     * @param zoom The scale.
+     *
+     * @return This builder.
      */
     public FractalGeneratorBuilder setZoom(double zoom) {
         this.zoom = zoom;
@@ -76,10 +121,11 @@ public class FractalGeneratorBuilder {
     }
 
     /**
-     * Définit le centre du plan complexe.
+     * Sets the center of the image.
      *
-     * @param center centre du plan complexe
-     * @return ce builder
+     * @param center The center of the image.
+     *
+     * @return This builder.
      */
     public FractalGeneratorBuilder setCenter(IComplex center) {
         this.center = center;
@@ -87,15 +133,18 @@ public class FractalGeneratorBuilder {
     }
 
     /**
-     * Définit directement une palette de couleurs.
+     * Sets the color palette to use.
      *
-     * @param palette palette à utiliser
-     * @return ce builder
+     * @param palette The color palette.
+     *
+     * @return This builder.
+     *
+     * @throws IllegalArgumentException If the palette is {@code null}.
      */
     public FractalGeneratorBuilder setPalette(IColorPalette palette) {
         if (palette == null) {
             throw new IllegalArgumentException(
-                    "La palette ne peut pas être null.");
+                    "The palette must not be null.");
         }
 
         this.palette = palette;
@@ -105,15 +154,18 @@ public class FractalGeneratorBuilder {
     }
 
     /**
-     * Définit une palette à partir de l'énumération ColorPalette.
+     * Sets the color palette to use, from the {@link ColorPalette} enumeration.
      *
-     * @param palette type de palette
-     * @return ce builder
+     * @param palette The predefined color palette.
+     *
+     * @return This builder.
+     *
+     * @throws IllegalArgumentException If the palette is {@code null}.
      */
     public FractalGeneratorBuilder setPalette(ColorPalette palette) {
         if (palette == null) {
             throw new IllegalArgumentException(
-                    "Le type de palette ne peut pas être null.");
+                    "The palette type must not be null.");
         }
 
         this.paletteType = palette;
@@ -123,10 +175,11 @@ public class FractalGeneratorBuilder {
     }
 
     /**
-     * Définit le chemin du fichier de sortie.
+     * Sets the path of the file in which to save the image.
      *
-     * @param outputPath chemin du fichier
-     * @return ce builder
+     * @param outputPath The path of the output file.
+     *
+     * @return This builder.
      */
     public FractalGeneratorBuilder setOutputPath(String outputPath) {
         this.outputPath = outputPath;
@@ -134,10 +187,12 @@ public class FractalGeneratorBuilder {
     }
 
     /**
-     * Définit la suite complexe à partir d'une fonction de création.
+     * Sets the complex sequence to use, from the function creating it.
      *
-     * @param sequenceFactory fonction créant la suite complexe
-     * @return ce builder
+     * @param sequenceFactory The function creating the sequence from its first term and
+     *        the maximum number of terms.
+     *
+     * @return This builder.
      */
     public FractalGeneratorBuilder setSequence(
             BiFunction<IComplex, Integer, IComplexSequence> sequenceFactory) {
@@ -147,15 +202,18 @@ public class FractalGeneratorBuilder {
     }
 
     /**
-     * Définit la suite complexe à partir de l'énumération.
+     * Sets the complex sequence to use, from the {@link ComplexSequenceType} enumeration.
      *
-     * @param type type de suite complexe
-     * @return ce builder
+     * @param type The type of complex sequence.
+     *
+     * @return This builder.
+     *
+     * @throws IllegalArgumentException If the type is {@code null}.
      */
     public FractalGeneratorBuilder setSequence(ComplexSequenceType type) {
         if (type == null) {
             throw new IllegalArgumentException(
-                    "Le type de suite ne peut pas être null.");
+                    "The sequence type must not be null.");
         }
 
         this.sequenceFactory = type.getSequenceFactory();
@@ -164,57 +222,61 @@ public class FractalGeneratorBuilder {
     }
 
     /**
-     * Construit le générateur de fractales après validation des paramètres.
+     * Builds the fractal generator, after checking the parameters.
      *
-     * @return le générateur configuré
+     * @return The configured fractal generator.
+     *
+     * @throws IllegalStateException If a parameter is missing or invalid.
      */
     public FractalGenerator build() {
         if (width <= 0 || height <= 0) {
             throw new IllegalStateException(
-                    "Les dimensions de l'image doivent être positives.");
+                    "The size of the image must be positive.");
         }
 
         if (maxIterations <= 0) {
             throw new IllegalStateException(
-                    "Le nombre maximal d'itérations doit être positif.");
+                    "The maximum number of iterations must be positive.");
         }
 
         if (!Double.isFinite(zoom) || zoom <= 0) {
             throw new IllegalStateException(
-                    "Le zoom doit être positif et fini.");
+                    "The zoom must be positive and finite.");
         }
 
         if (center == null) {
             throw new IllegalStateException(
-                    "Le centre doit être défini.");
+                    "The center must be defined.");
         }
 
         if (sequenceFactory == null) {
             throw new IllegalStateException(
-                    "Une suite complexe doit être définie.");
+                    "A complex sequence must be defined.");
         }
 
         if (palette == null) {
             throw new IllegalStateException(
-                    "Une palette de couleurs doit être définie.");
+                    "A color palette must be defined.");
         }
 
         if (outputPath == null || outputPath.isBlank()) {
             throw new IllegalStateException(
-                    "Le chemin du fichier de sortie doit être défini.");
+                    "The output path must be defined.");
         }
 
         return new FractalGenerator(this);
     }
 
     /**
-     * Construit une animation GIF de zoom sur la fractale.
+     * Builds a zoom animation saved as an animated GIF.
      *
-     * @param nbFrames nombre d'images dans l'animation
-     * @param zoomFactor facteur de réduction du zoom (0 < factor < 1)
-     * @param delay délai entre chaque image (en centièmes de seconde)
-     * @param loop si l'animation doit tourner en boucle
-     * @return un AnimatedGifGenerator configuré
+     * @param nbFrames The number of images in the animation.
+     * @param zoomFactor The factor by which the zoom is multiplied between two images
+     *        (between 0 and 1).
+     * @param delay The delay between two images (in hundredths of a second).
+     * @param loop Whether the animation loops.
+     *
+     * @return The configured animated GIF generator.
      */
     public AnimatedGifGenerator buildZoomAnimation(
             int nbFrames,
@@ -244,13 +306,14 @@ public class FractalGeneratorBuilder {
     }
 
     /**
-     * Construit une animation GIF de rotation pour la fractale de Julia
-     * en utilisant la fabrique dédiée.
+     * Builds a rotation animation of the Julia fractal, using
+     * {@link RotationAnimationGeneratorFactory}.
      *
-     * @param constant La constante c initiale de Julia.
-     * @param angleStep Le pas d'angle (en radians) entre deux images.
-     * @param frameCount Le nombre d'images dans l'animation.
-     * @return L'AnimatedGifGenerator configuré.
+     * @param constant The constant c of the first image.
+     * @param angleStep The angle (in radians) added between two images.
+     * @param frameCount The number of images in the animation.
+     *
+     * @return The composite generator containing all the images of the animation.
      */
     public AnimatedFractalGenerator buildRotationAnimation(
             IComplex constant,
@@ -260,34 +323,69 @@ public class FractalGeneratorBuilder {
                 this, constant, angleStep, frameCount);
     }
 
+    /**
+     * Gives the width of the image.
+     *
+     * @return The width of the image, measured in pixels.
+     */
     int getWidth() {
         return width;
     }
 
+    /**
+     * Gives the height of the image.
+     *
+     * @return The height of the image, measured in pixels.
+     */
     int getHeight() {
         return height;
     }
 
+    /**
+     * Gives the maximum number of iterations.
+     *
+     * @return The maximum number of iterations.
+     */
     int getMaxIterations() {
         return maxIterations;
     }
 
+    /**
+     * Creates the complex plane of the image, with the zoom and the center.
+     *
+     * @return The complex plane of the image.
+     */
     IComplexPlane getPlane() {
         IComplexPlane plane = new ComplexPlane(width, height);
-        // 1. Appliquer d'abord le zoom
+        // 1. the zoom is applied first
         plane = new ScaleComplexPlane(plane, zoom);
-        // 2. Appliquer ensuite la translation
+        // 2. then the translation, so that the zoom does not move the center
         return new TranslateComplexPlane(plane, center);
     }
 
+    /**
+     * Gives the function creating the sequence to evaluate.
+     *
+     * @return The function creating the sequence.
+     */
     BiFunction<IComplex, Integer, IComplexSequence> getSequenceFactory() {
         return sequenceFactory;
     }
 
+    /**
+     * Gives the color palette.
+     *
+     * @return The color palette.
+     */
     IColorPalette getPalette() {
         return palette;
     }
 
+    /**
+     * Gives the path of the output file.
+     *
+     * @return The path of the output file.
+     */
     String getOutputPath() {
         return outputPath;
     }

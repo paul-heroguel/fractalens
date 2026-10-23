@@ -6,6 +6,13 @@ import java.awt.Color;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The GradientColorPaletteTest class tests the {@link GradientColorPalette} class.
+ *
+ * @author Paul Heroguel
+ *
+ * @version 0.1.0
+ */
 class GradientColorPaletteTest {
 
     @Test
