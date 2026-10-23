@@ -184,8 +184,8 @@ enum ComplexSequenceType {
     TRICORN
     GENERALIZED_TRICORN
     CUBIC
-    - sequenceFactory : BiFunction<IComplex, IComplexSequence Integer,>
-    + getSequenceFactory() : BiFunction<IComplex, IComplexSequence Integer,>
+    - sequenceFactory : BiFunction
+    + getSequenceFactory() : BiFunction
 }
 
 ComplexSequenceType --> IComplexSequence : << creates >>
