@@ -28,6 +28,13 @@ public class TricornSequence extends AbstractComplexSequence {
         this.constant = constant;
     }
 
+    /**
+     * Computes the next term of the sequence: conjugate(z)^2 + c.
+     *
+     * @param previous The previous term of the sequence.
+     *
+     * @return The next term of the sequence.
+     */
     @Override
     public IComplex computeNext(IComplex previous) {
         IComplex conjugate = previous.conjugate();
