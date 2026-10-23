@@ -23,6 +23,13 @@ public enum ComplexSequenceType {
             z0, new Complex(ComplexSequenceType.JULIA_REAL_PART, ComplexSequenceType.JULIA_IMAGINARY_PART), nbTerms)),
 
     /**
+     * The Julia sequence with another constant: z(n+1) = z(n)^2 + c, with
+     * c = 0.285 + 0.01i.
+     */
+    JULIA_SPIRAL((z0, nbTerms) -> new JuliaSequence(
+            z0, new Complex(ComplexSequenceType.SPIRAL_REAL_PART, ComplexSequenceType.SPIRAL_IMAGINARY_PART), nbTerms)),
+
+    /**
      * The Mandelbrot sequence: z(n+1) = z(n)^2 + z0.
      */
     MANDELBROT(MandelbrotSequence::new),
@@ -79,6 +86,16 @@ public enum ComplexSequenceType {
      * The imaginary part of the constant c used for the Julia and Multijulia sequences.
      */
     private static final double JULIA_IMAGINARY_PART = 0.6;
+
+    /**
+     * The real part of the constant c used for the Julia spiral sequence.
+     */
+    private static final double SPIRAL_REAL_PART = 0.285;
+
+    /**
+     * The imaginary part of the constant c used for the Julia spiral sequence.
+     */
+    private static final double SPIRAL_IMAGINARY_PART = 0.01;
 
     /**
      * The real part of the constant c used for the cubic sequence.
