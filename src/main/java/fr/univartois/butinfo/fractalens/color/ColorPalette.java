@@ -74,7 +74,12 @@ public enum ColorPalette {
      * Gradient from dark blue to pink.
      */
     PINK_GRADIENT(maxIter -> new GradientColorPalette(
-            new Color(20, 20, 80), new Color(255, 100, 180)));
+            new Color(20, 20, 80), new Color(255, 100, 180))),
+
+    /**
+     * Colors in a loop, from copper to ice blue, with black inside the fractal.
+     */
+    COPPER_ICE(maxIter -> new CosineColorPalette(40, 0.10, 0.20));
 
     /**
      * The function creating the color palette from the maximum number of iterations.
