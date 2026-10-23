@@ -120,11 +120,8 @@ class JuliaSequence extends AbstractComplexSequence {
     + computeNext(previous : IComplex) : IComplex
 }
 
-class MultiJuliaSequence extends AbstractComplexSequence {
-    - c : IComplex
-    - p : int
+class MultiJuliaSequence extends GenericComplexSequence {
     + MultiJuliaSequence(z0 : IComplex, c : IComplex, p : int, maxIterations : int)
-    + computeNext(previous : IComplex) : IComplex
 }
 
 class MandelbrotSequence extends AbstractComplexSequence {
@@ -175,6 +172,7 @@ class GenericComplexSequence implements IComplexSequence {
 
 enum ComplexSequenceType {
     JULIA
+    JULIA_SPIRAL
     MANDELBROT
     MULTI_JULIA
     MULTIBROT
@@ -240,6 +238,8 @@ enum ColorPalette {
     BLUE_MASK
     FIXED_PALETTE
     INVERTED_NATURE
+    SUNSET_GRADIENT
+    PINK_GRADIENT
     - factory : Function<Integer, IColorPalette>
     + createPalette(maxIterations : int) : IColorPalette
 }
@@ -254,12 +254,14 @@ interface IFractalImage {
     + {abstract} getHeight() : int
     + {abstract} getWidth() : int
     + {abstract} setColor(row : int, column : int, color : Color) : void
-    + {abstract} saveAs(path : String) : void
+    + {abstract} asBufferedImage() : BufferedImage
+    + saveAs(path : String) : void
 }
 
 class BufferedImageAdapter implements IFractalImage {
     - image : BufferedImage
     + BufferedImageAdapter(image : BufferedImage)
+    + asBufferedImage() : BufferedImage
     + getBufferedImage() : BufferedImage
 }
 
@@ -277,6 +279,7 @@ IFractalGenerator --> IFractalImage : << produces >>
 IFractalGenerator --> IComplexSequence : << uses >>
 
 class FractalGenerator implements IFractalGenerator {
+    - {static} LOGGER : Logger
     - width : int
     - height : int
     - plane : IComplexPlane
@@ -317,6 +320,8 @@ class FractalGeneratorBuilder {
     + setSequence(sequenceFactory : BiFunction<IComplex, Integer, IComplexSequence>) : FractalGeneratorBuilder
     + setSequence(type : ComplexSequenceType) : FractalGeneratorBuilder
     + build() : FractalGenerator
+    + buildZoomAnimation(nbFrames : int, zoomFactor : double, delay : int, loop : boolean) : AnimatedGifGenerator
+    + buildRotationAnimation(constant : IComplex, angleStep : double, frameCount : int) : AnimatedFractalGenerator
 }
 
 FractalGeneratorBuilder --> FractalGenerator : << builds >>
@@ -328,8 +333,12 @@ FractalGeneratorBuilder --> ColorPalette : << uses >>
 ' ---------- '
 
 class AnimatedFractalGenerator implements IFractalGenerator {
+    - outputPath : String
+    - delayMs : int
     + addGenerator(generator : IFractalGenerator) : void
     + getGenerators() : List<IFractalGenerator>
+    + setOutputPath(outputPath : String) : void
+    + setDelayMs(delayMs : int) : void
     + generateImage() : IFractalImage
     + computePixelColor(row : int, column : int) : Color
     + saveImage() : void
@@ -350,6 +359,7 @@ class AnimatedGifGenerator implements IFractalGenerator {
 AnimatedGifGenerator o--> "*" IFractalGenerator : - generators
 
 class ZoomAnimationGeneratorFactory {
+    + {static} createZoomAnimation(baseBuilder : FractalGeneratorBuilder, initialScale : double, zoomFactor : double) : AnimatedFractalGenerator
     + {static} createZoomAnimation(baseBuilder : FractalGeneratorBuilder, initialScale : double, zoomFactor : double, frameCount : int) : AnimatedFractalGenerator
 }
 
@@ -361,6 +371,51 @@ ZoomAnimationGeneratorFactory --> AnimatedFractalGenerator : << creates >>
 RotationAnimationGeneratorFactory --> AnimatedFractalGenerator : << creates >>
 ZoomAnimationGeneratorFactory --> FractalGeneratorBuilder : << uses >>
 RotationAnimationGeneratorFactory --> FractalGeneratorBuilder : << uses >>
+FractalGeneratorBuilder --> AnimatedGifGenerator : << builds >>
+FractalGeneratorBuilder --> AnimatedFractalGenerator : << builds >>
+
+' ---------------------- '
+' Command-line interface '
+' ---------------------- '
+
+enum ImageType {
+    IMAGE
+    ZOOM
+    ROTATION
+}
+
+class Fractalens {
+    - {static} ZOOM_FACTOR : double
+    - {static} ROTATION_CONSTANT : double
+    - fractalName : ComplexSequenceType
+    - height : int
+    - width : int
+    - scale : double
+    - focusX : double
+    - focusY : double
+    - nbIterations : int
+    - paletteName : ColorPalette
+    - type : ImageType
+    - imageCount : int
+    - output : String
+    - help : boolean
+
+    + Fractalens()
+    + {static} main(args : String[]) : void
+    ~ {static} createCommandLine() : CommandLine
+    + call() : Integer
+    - generateImage(builder : FractalGeneratorBuilder) : void
+    - generateZoom(builder : FractalGeneratorBuilder) : void
+    - generateRotation(builder : FractalGeneratorBuilder) : void
+}
+
+Fractalens ..|> "Callable<Integer>"
+Fractalens --> ImageType : << uses >>
+Fractalens --> ComplexSequenceType : << uses >>
+Fractalens --> ColorPalette : << uses >>
+Fractalens --> FractalGeneratorBuilder : << configures >>
+Fractalens --> ZoomAnimationGeneratorFactory : << uses >>
+Fractalens --> RotationAnimationGeneratorFactory : << uses >>
 ```
 
 ## Command-line usage
