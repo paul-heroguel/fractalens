@@ -6,21 +6,27 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
+/**
+ * The ColorPaletteTest class tests the {@link ColorPalette} class.
+ *
+ * @author Adam Bierent
+ *
+ * @version 0.1.0
+ */
 class ColorPaletteTest {
 
-    @ParameterizedTest //tourne plusieurs fois dans l'enum
-    @EnumSource(ColorPalette.class) //verification des 10 palettes
+    @ParameterizedTest // runs once for each constant of the enumeration
+    @EnumSource(ColorPalette.class) // checks all the palettes
     void testAllPalettesCreation(ColorPalette paletteEnum) {
-        IColorPalette palette = paletteEnum.createPalette(100); //fabrique de la palette
-        assertNotNull(palette, "La palette ne doit pas être nulle : " + paletteEnum.name());
-        //la palette ne doit pas etre nulle
+        IColorPalette palette = paletteEnum.createPalette(100); // creates the palette
+        assertNotNull(palette, "The palette must not be null: " + paletteEnum.name());
     }
 
     @Test
     void testCreateGrayscalePalette() {
         IColorPalette palette = ColorPalette.GRAYSCALE.createPalette(100);
-        //utilisation methode createPalette sur grayscale
-        assertNotNull(palette); //l'instance ne doit pas etre nulle
+        // uses createPalette on GRAYSCALE
+        assertNotNull(palette); // the palette must not be null
     }
 
     @Test
