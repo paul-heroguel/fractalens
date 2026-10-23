@@ -8,6 +8,13 @@ import org.junit.jupiter.api.Test;
 import fr.univartois.butinfo.fractalens.complex.Complex;
 import fr.univartois.butinfo.fractalens.complex.IComplex;
 
+/**
+ * The ComplexSequenceTypeTest class tests the {@link ComplexSequenceType} class.
+ *
+ * @author Paul Heroguel
+ *
+ * @version 0.1.0
+ */
 class ComplexSequenceTypeTest {
 
     private static IComplexSequence create(ComplexSequenceType type) {
