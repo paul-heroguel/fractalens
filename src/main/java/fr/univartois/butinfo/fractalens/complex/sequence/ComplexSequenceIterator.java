@@ -79,20 +79,23 @@ public class ComplexSequenceIterator implements Iterator<IComplex> {
         this.iterations = 0;
     }
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Checks whether there is a next term: the maximum number of iterations is not reached
+     * and the modulus of the current term is not greater than 2.
      *
-     * @see java.util.Iterator#hasNext()
+     * @return Whether there is a next term in the sequence.
      */
     @Override
     public boolean hasNext() {
         return (iterations < maxIterations) && (current.abs() <= DIVERGENCE_THRESHOLD);
     }
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Gives the current term of the sequence, and computes the next one.
      *
-     * @see java.util.Iterator#next()
+     * @return The current term of the sequence.
+     *
+     * @throws NoSuchElementException If there is no more term in the sequence.
      */
     @Override
     public IComplex next() {
