@@ -7,7 +7,12 @@ plugins {
     id 'application'
     id 'jacoco'
     id 'java'
-    id 'org.sonarqube' version '3.5.0.2730'
+    id 'org.sonarqube' version '7.5.0.8588'
+}
+
+// Configuration de la classe principale
+application {
+    mainClass = 'fr.univartois.butinfo.fractalens.Fractalens'
 }
 
 // The version of Java used in the project.
@@ -24,29 +29,55 @@ repositories {
 
 // The dependencies of the project.
 dependencies {
+    // Library used to parse the command-line options.
+    implementation 'info.picocli:picocli:4.7.7'
+
     // Dependencies for unit tests.
     testImplementation libs.junit.jupiter
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
 }
 
 // The configuration of JUnit Jupiter for unit tests.
 tasks.named('test') {
-    // Use JUnit Platform for unit tests.
+    // Use JUnit Platform for tests.
     useJUnitPlatform()
 
     // Ensure that the JaCoCo report is generated after tests are run.
     finalizedBy jacocoTestReport
 }
 
-// The configuration of JaCoCo for code coverage reporting.
+// The configuration of JaCoCo.
 jacoco {
     toolVersion = '0.8.15'
+}
+
+// The XML report is needed by SonarQube to read the coverage.
+jacocoTestReport {
+    reports {
+        xml.required = true
+    }
 }
 
 // The configuration of the SonarQube static analysis.
 sonar {
     properties {
-        property("sonar.host.url", "http://sonarqube.univ-artois.fr")
-        property("sonar.projectKey", "fractalens")
+        property("sonar.host.url", "https://sonarqube.univ-artois.fr")
+        property("sonar.projectKey", "fractalens-groupe8-abphak")
     }
+}
+
+// Allow the program to read user input in the terminal.
+tasks.named('run') {
+    standardInput = System.in
+}
+dependencies {
+    implementation 'com.madgag:animated-gif-lib:1.4'
+
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencies {
+    implementation 'com.madgag:animated-gif-lib:1.4'
 }

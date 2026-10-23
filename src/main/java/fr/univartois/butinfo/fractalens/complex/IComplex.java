@@ -112,4 +112,13 @@ public interface IComplex {
      */
     IComplex divide(IComplex other);
 
+    /**
+     * Computes this complex number raised to a given power.
+     *
+     * @param exponent The power to apply.
+     *
+     * @return The result of {@code this} raised to the power {@code exponent}.
+     */
+    IComplex power(int exponent);
+
 }
