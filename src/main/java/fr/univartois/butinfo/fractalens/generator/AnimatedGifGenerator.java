@@ -45,11 +45,6 @@ public class AnimatedGifGenerator implements IFractalGenerator {
     private final boolean loop;
 
     /**
-     * The last generated image.
-     */
-    private IFractalImage image;
-
-    /**
      * Creates an animated GIF generator.
      *
      * @param generators The generators giving the images of the animation.
@@ -100,8 +95,7 @@ public class AnimatedGifGenerator implements IFractalGenerator {
      */
     @Override
     public IFractalImage generateImage() {
-        image = generators.get(0).generateImage();
-        return image;
+        return generators.get(0).generateImage();
     }
 
     /**
