@@ -1,6 +1,6 @@
 package fr.univartois.butinfo.fractalens.color;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.awt.Color;
 import org.junit.jupiter.api.Test;
@@ -18,8 +18,8 @@ class FixedColorPaletteTest {
     void testGetColor() {
         FixedColorPalette palette = new FixedColorPalette();
 
-        assertTrue(palette.getColor(1, 100).equals(Color.PINK));
-        assertTrue(palette.getColor(2, 100).equals(Color.MAGENTA));
-        assertTrue(palette.getColor(100, 100).equals(Color.BLACK));
+        assertEquals(Color.PINK, palette.getColor(1, 100));
+        assertEquals(Color.MAGENTA, palette.getColor(2, 100));
+        assertEquals(Color.BLACK, palette.getColor(100, 100));
     }
 }

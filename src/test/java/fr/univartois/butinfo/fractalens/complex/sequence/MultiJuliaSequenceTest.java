@@ -29,7 +29,7 @@ class MultiJuliaSequenceTest {
     @Test
     void testGenericLambdaSequence() {
         IComplex z0 = new Complex(1, 2); // z0 = 1 + 2i
-        GenericComplexSequence sequence = new GenericComplexSequence(z0, (z, initial) -> z.add(initial), 50); // lambda expression (z, initial) -> z.add(initial)
+        GenericComplexSequence sequence = new GenericComplexSequence(z0, IComplex::add, 50); // method reference, same as (z, initial) -> z.add(initial)
 // the next term must be z0 + z0
         IComplex next = sequence.computeNext(z0);
         assertEquals(2.0, next.getRealPart(), 0.0001); // real part = 2

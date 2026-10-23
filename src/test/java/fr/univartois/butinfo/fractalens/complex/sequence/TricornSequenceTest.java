@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 import fr.univartois.butinfo.fractalens.complex.Complex;
-import fr.univartois.butinfo.fractalens.complex.IComplex;
 
 /**
  * The TricornSequenceTest class tests the {@link TricornSequence} class.
@@ -37,7 +36,7 @@ class TricornSequenceTest {
         IComplexSequence tricorn = new TricornSequence(new Complex(0, 0), new Complex(0, 0), 50);
         int nbIterations = 0;
 
-        for (IComplex term : tricorn) {
+        for (var _ : tricorn) {
             nbIterations++;
         }
 
