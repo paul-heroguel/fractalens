@@ -6,6 +6,13 @@ import java.awt.Color;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The InvertedColorPaletteDecoratorTest class tests the {@link InvertedColorPaletteDecorator} class.
+ *
+ * @author Adam Bierent
+ *
+ * @version 0.1.0
+ */
 class InvertedColorPaletteDecoratorTest {
 
     @Test
