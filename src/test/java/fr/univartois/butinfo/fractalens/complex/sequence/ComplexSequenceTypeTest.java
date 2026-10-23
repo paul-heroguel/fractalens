@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import org.junit.jupiter.api.Test;
 
 import fr.univartois.butinfo.fractalens.complex.Complex;
-import fr.univartois.butinfo.fractalens.complex.IComplex;
 
 /**
  * The ComplexSequenceTypeTest class tests the {@link ComplexSequenceType} class.
@@ -56,7 +55,7 @@ class ComplexSequenceTypeTest {
         int nbIterations = 0;
 
         // z0 = 0 never diverges for Mandelbrot, so all the 50 terms are computed
-        for (IComplex _ : mandelbrot) {
+        for (var _ : mandelbrot) {
             nbIterations++;
         }
 

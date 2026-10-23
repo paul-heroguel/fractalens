@@ -116,7 +116,7 @@ public class FractalGenerator implements IFractalGenerator {
 
         int nbIterations = 0;
 
-        for (IComplex _ : sequence) {
+        for (var _ : sequence) {
             nbIterations++;
         }
 
