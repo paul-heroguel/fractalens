@@ -10,6 +10,8 @@ transformations.
 
 This library is composed of the following classes:
 
+### Part 1: Complex Numbers, Planes, and Sequences
+
 ```plantuml
 hide empty members
 
@@ -157,7 +159,7 @@ class TricornSequence extends AbstractComplexSequence {
 class GeneralizedTricornSequence extends AbstractComplexSequence {
     - constant : IComplex
     - power : int
-    + GeneralizedTricornSequence(initialComplex : IComplex, constant : IComplex, power : int, maxIterations : int)
+    + GeneralizedTricornSequence(initial : IComplex, constant : IComplex, power : int, maxIterations : int)
     + computeNext(previous : IComplex) : IComplex
 }
 
@@ -181,11 +183,13 @@ enum ComplexSequenceType {
     TRICORN
     GENERALIZED_TRICORN
     CUBIC
-    - sequenceFactory : BiFunction<IComplex, Integer, IComplexSequence>
-    + getSequenceFactory() : BiFunction<IComplex, Integer, IComplexSequence>
+    - sequenceFactory : BiFunction<IComplex, IComplexSequence Integer,>
+    + getSequenceFactory() : BiFunction<IComplex, IComplexSequence Integer,>
 }
 
 ComplexSequenceType --> IComplexSequence : << creates >>
+
+hide empty members
 
 ' -------------- '
 ' Color Palettes '
@@ -276,16 +280,12 @@ interface IFractalGenerator {
 }
 
 IFractalGenerator --> IFractalImage : << produces >>
-IFractalGenerator --> IComplexSequence : << uses >>
 
 class FractalGenerator implements IFractalGenerator {
     - {static} LOGGER : Logger
     - width : int
     - height : int
-    - plane : IComplexPlane
-    - sequenceFactory : BiFunction<IComplex, Integer, IComplexSequence>
     - maxIterations : int
-    - palette : IColorPalette
     - outputPath : String
     - image : IFractalImage
 
@@ -295,8 +295,6 @@ class FractalGenerator implements IFractalGenerator {
     + saveImage() : void
 }
 
-FractalGenerator --> IComplexPlane : << uses >>
-FractalGenerator --> IColorPalette : << uses >>
 FractalGenerator --> BufferedImageAdapter : << creates >>
 
 class FractalGeneratorBuilder {
@@ -304,28 +302,19 @@ class FractalGeneratorBuilder {
     - height : int
     - maxIterations : int
     - zoom : double
-    - center : IComplex
-    - palette : IColorPalette
     - paletteType : ColorPalette
     - outputPath : String
-    - sequenceFactory : BiFunction<IComplex, Integer, IComplexSequence>
 
     + setSize(width : int, height : int) : FractalGeneratorBuilder
     + setMaxIterations(maxIterations : int) : FractalGeneratorBuilder
     + setZoom(zoom : double) : FractalGeneratorBuilder
-    + setCenter(center : IComplex) : FractalGeneratorBuilder
-    + setPalette(palette : IColorPalette) : FractalGeneratorBuilder
-    + setPalette(palette : ColorPalette) : FractalGeneratorBuilder
     + setOutputPath(outputPath : String) : FractalGeneratorBuilder
-    + setSequence(sequenceFactory : BiFunction<IComplex, Integer, IComplexSequence>) : FractalGeneratorBuilder
-    + setSequence(type : ComplexSequenceType) : FractalGeneratorBuilder
     + build() : FractalGenerator
     + buildZoomAnimation(nbFrames : int, zoomFactor : double, delay : int, loop : boolean) : AnimatedGifGenerator
-    + buildRotationAnimation(constant : IComplex, angleStep : double, frameCount : int) : AnimatedFractalGenerator
+    + buildRotationAnimation(angleStep : double, frameCount : int) : AnimatedFractalGenerator
 }
 
 FractalGeneratorBuilder --> FractalGenerator : << builds >>
-FractalGeneratorBuilder --> ComplexSequenceType : << uses >>
 FractalGeneratorBuilder --> ColorPalette : << uses >>
 
 ' ---------- '
@@ -364,7 +353,7 @@ class ZoomAnimationGeneratorFactory {
 }
 
 class RotationAnimationGeneratorFactory {
-    + {static} createRotationAnimation(baseBuilder : FractalGeneratorBuilder, constant : IComplex, angleStep : double, frameCount : int) : AnimatedFractalGenerator
+    + {static} createRotationAnimation(baseBuilder : FractalGeneratorBuilder, angleStep : double, frameCount : int) : AnimatedFractalGenerator
 }
 
 ZoomAnimationGeneratorFactory --> AnimatedFractalGenerator : << creates >>
@@ -387,14 +376,12 @@ enum ImageType {
 class Fractalens {
     - {static} ZOOM_FACTOR : double
     - {static} ROTATION_CONSTANT : double
-    - fractalName : ComplexSequenceType
     - height : int
     - width : int
     - scale : double
     - focusX : double
     - focusY : double
     - nbIterations : int
-    - paletteName : ColorPalette
     - type : ImageType
     - imageCount : int
     - output : String
@@ -411,12 +398,10 @@ class Fractalens {
 
 Fractalens ..|> "Callable<Integer>"
 Fractalens --> ImageType : << uses >>
-Fractalens --> ComplexSequenceType : << uses >>
 Fractalens --> ColorPalette : << uses >>
 Fractalens --> FractalGeneratorBuilder : << configures >>
 Fractalens --> ZoomAnimationGeneratorFactory : << uses >>
 Fractalens --> RotationAnimationGeneratorFactory : << uses >>
-```
 
 ## Command-line usage
 
