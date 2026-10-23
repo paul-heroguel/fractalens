@@ -190,7 +190,11 @@ enum ComplexSequenceType {
 
 ComplexSequenceType --> IComplexSequence : << creates >>
 @enduml
+```
 
+
+### Part 2: Color Palettes, Image Generation, Animations, and CLI
+```
 @startuml
 hide empty members
 
