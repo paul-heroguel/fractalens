@@ -56,7 +56,7 @@ class ComplexSequenceTypeTest {
         int nbIterations = 0;
 
         // z0 = 0 never diverges for Mandelbrot, so all the 50 terms are computed
-        for (IComplex term : mandelbrot) {
+        for (IComplex _ : mandelbrot) {
             nbIterations++;
         }
 

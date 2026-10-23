@@ -37,7 +37,7 @@ class TricornSequenceTest {
         IComplexSequence tricorn = new TricornSequence(new Complex(0, 0), new Complex(0, 0), 50);
         int nbIterations = 0;
 
-        for (IComplex term : tricorn) {
+        for (IComplex _ : tricorn) {
             nbIterations++;
         }
 

@@ -26,10 +26,12 @@ class AnimatedGifGeneratorTest {
 
     @Test
     void testRejectsEmptyGeneratorList() {
+        List<IFractalGenerator> generators = List.of();
+
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new AnimatedGifGenerator(
-                        List.of(),
+                        generators,
                         "animation.gif",
                         10,
                         true));
@@ -62,10 +64,12 @@ class AnimatedGifGeneratorTest {
 
     @Test
     void testRejectsNegativeDelay() {
+        List<IFractalGenerator> generators = List.of(new FakeGenerator(Color.RED));
+
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new AnimatedGifGenerator(
-                        List.of(new FakeGenerator(Color.RED)),
+                        generators,
                         "animation.gif",
                         -1,
                         true));
@@ -73,10 +77,12 @@ class AnimatedGifGeneratorTest {
 
     @Test
     void testRejectsEmptyOutputPath() {
+        List<IFractalGenerator> generators = List.of(new FakeGenerator(Color.RED));
+
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new AnimatedGifGenerator(
-                        List.of(new FakeGenerator(Color.RED)),
+                        generators,
                         " ",
                         10,
                         true));
